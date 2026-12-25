@@ -26,13 +26,9 @@ jobs:
             os: ubuntu-22.04
             profile: minimal
             platform: linux
-          - name: macOS arm64 (portable)
+          - name: macOS arm64 (portable + minimal)
             os: macos-15
-            profile: portable
-            platform: macos
-          - name: macOS arm64 (minimal)
-            os: macos-15
-            profile: minimal
+            profile: both
             platform: macos
           - name: Windows x64 MSVC (portable)
             os: windows-2022
@@ -66,7 +62,7 @@ jobs:
       - name: Fetch pinned third-party dependencies
         shell: bash
         run: |
-          if [ "${{ matrix.profile }}" = "portable" ]; then
+          if [ "${{ matrix.profile }}" = "portable" ] || [ "${{ matrix.profile }}" = "both" ]; then
             bash scripts/fetch_deps.sh --all
           else
             bash scripts/fetch_deps.sh
@@ -86,19 +82,49 @@ jobs:
             -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
           cmake --build build -j
 
-      - name: Configure & Build (macOS)
+      - name: Configure, Build & Verify (macOS portable + minimal)
         if: matrix.platform == 'macos'
         run: |
-          NODE_FLAG="OFF"
-          if [ "${{ matrix.profile }}" = "portable" ]; then
-            NODE_FLAG="ON"
-          fi
-          cmake -S . -B build \
-            -DWEBR_PROFILE=${{ matrix.profile }} \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DWEBR_BUILD_TESTS=ON \
-            -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
-          cmake --build build -j "$(sysctl -n hw.ncpu)"
+          set -euo pipefail
+          NCPU="$(sysctl -n hw.ncpu)"
+          for PROF in portable minimal; do
+            echo "=== Building & verifying macOS arm64 (${PROF}) ==="
+            BDIR="build-${PROF}"
+            NODE_FLAG="OFF"
+            if [ "${PROF}" = "portable" ]; then
+              NODE_FLAG="ON"
+            fi
+            cmake -S . -B "${BDIR}" \
+              -DWEBR_PROFILE="${PROF}" \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DWEBR_BUILD_TESTS=ON \
+              -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
+            cmake --build "${BDIR}" -j "${NCPU}"
+            ctest --test-dir "${BDIR}" --output-on-failure
+            "./${BDIR}/webrd" --self-test
+            WEBR_LIB_PATH="./${BDIR}/libwebr.dylib" python3 bindings/python/test_webr_py.py
+            if [ "${PROF}" = "portable" ]; then
+              WEBR_BIN_PATH="./${BDIR}/webrd" WEBR_NODE_ADDON_PATH="./${BDIR}/webr_addon.node" node npm/webr/test/smoke.mjs
+            fi
+            cp "${BDIR}/libwebr.dylib" "/tmp/libwebr-${PROF}.dylib"
+            cp "${BDIR}/webrd" "/tmp/webrd-${PROF}"
+            strip -x "/tmp/libwebr-${PROF}.dylib" "/tmp/webrd-${PROF}"
+            ls -lh "/tmp/libwebr-${PROF}.dylib" "/tmp/webrd-${PROF}"
+            otool -L "/tmp/libwebr-${PROF}.dylib"
+            if otool -L "/tmp/libwebr-${PROF}.dylib" | grep -qE 'libc\+\+|libstdc\+\+'; then
+              echo "ERROR: C++ runtime dependency detected (${PROF})!" >&2
+              exit 1
+            fi
+            BAD_SYMS="$(nm -gU "/tmp/libwebr-${PROF}.dylib" | awk '$2 ~ /^[TWDBRS]$/ && $3 !~ /^_webr_/ {print $2, $3}')"
+            if [ -n "${BAD_SYMS}" ]; then
+              echo "ERROR: non-webr_* exported symbol detected (${PROF}):" >&2
+              echo "${BAD_SYMS}" >&2
+              exit 1
+            fi
+            SYM_COUNT="$(nm -gU "/tmp/libwebr-${PROF}.dylib" | awk '$2 ~ /^[TWDBRS]$/ && $3 ~ /^_webr_/ {c++} END {print c+0}')"
+            echo "macOS ${PROF} ABI & zero-C++ check PASS (${SYM_COUNT} exported _webr_* symbols)"
+            test "${SYM_COUNT}" -ge 31
+          done
 
       - name: Configure & Build (Windows MSVC x64)
         if: matrix.platform == 'windows'
@@ -108,11 +134,13 @@ jobs:
           cmake --build build
 
       - name: Run CTest suite (9/9)
+        if: matrix.platform != 'macos'
         shell: bash
         run: |
           ctest --test-dir build --output-on-failure
 
       - name: Run webrd --self-test
+        if: matrix.platform != 'macos'
         shell: bash
         run: |
           if [ "${{ matrix.platform }}" = "windows" ]; then
@@ -122,16 +150,12 @@ jobs:
           fi
 
       - name: Run Python ctypes & npm Node-API smoke tests
+        if: matrix.platform != 'macos'
         shell: bash
         run: |
           if [ "${{ matrix.platform }}" = "windows" ]; then
             WEBR_LIB_PATH="./build/webr.dll" python bindings/python/test_webr_py.py
             WEBR_BIN_PATH="./build/webrd.exe" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
-          elif [ "${{ matrix.platform }}" = "macos" ]; then
-            WEBR_LIB_PATH="./build/libwebr.dylib" python3 bindings/python/test_webr_py.py
-            if [ "${{ matrix.profile }}" = "portable" ]; then
-              WEBR_BIN_PATH="./build/webrd" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
-            fi
           else
             WEBR_LIB_PATH="./build/libwebr.so" python3 bindings/python/test_webr_py.py
             if [ "${{ matrix.profile }}" = "portable" ]; then
@@ -147,28 +171,6 @@ jobs:
           else
             bash scripts/check_size.sh build --milestone m3
           fi
-
-      - name: Verify binary size, zero C++ deps & exports (macOS)
-        if: matrix.platform == 'macos'
-        run: |
-          cp build/libwebr.dylib /tmp/libwebr.dylib
-          cp build/webrd /tmp/webrd
-          strip -x /tmp/libwebr.dylib /tmp/webrd
-          ls -lh /tmp/libwebr.dylib /tmp/webrd
-          otool -L /tmp/libwebr.dylib
-          if otool -L /tmp/libwebr.dylib | grep -qE 'libc\+\+|libstdc\+\+'; then
-            echo "ERROR: C++ runtime dependency detected!" >&2
-            exit 1
-          fi
-          BAD_SYMS="$(nm -gU /tmp/libwebr.dylib | awk '$2 ~ /^[TWDBRS]$/ && $3 !~ /^_webr_/ {print $2, $3}')"
-          if [ -n "${BAD_SYMS}" ]; then
-            echo "ERROR: non-webr_* exported symbol detected:" >&2
-            echo "${BAD_SYMS}" >&2
-            exit 1
-          fi
-          SYM_COUNT="$(nm -gU /tmp/libwebr.dylib | awk '$2 ~ /^[TWDBRS]$/ && $3 ~ /^_webr_/ {c++} END {print c+0}')"
-          echo "macOS ABI & zero-C++ check PASS (${SYM_COUNT} exported _webr_* symbols)"
-          test "${SYM_COUNT}" -ge 31
 
       - name: Verify binary size & DLL exports (Windows)
         if: matrix.platform == 'windows'

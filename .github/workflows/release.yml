@@ -52,20 +52,13 @@ jobs:
             profile: minimal
             npm_platform: ""
             run_tests: true
-          - artifact_label: macos-arm64-portable
+          - artifact_label: macos-portable
             os: macos-15
             platform: macos
-            arch: arm64
+            arch: arm64+x86_64
             profile: portable
-            npm_platform: darwin-arm64
+            npm_platform: darwin-all
             run_tests: true
-          - artifact_label: macos-x86_64-portable
-            os: macos-15
-            platform: macos
-            arch: x86_64
-            profile: portable
-            npm_platform: darwin-x64
-            run_tests: false
           - artifact_label: windows-x64-portable
             os: windows-2022
             platform: windows
@@ -133,24 +126,26 @@ jobs:
             -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
           cmake --build build -j
 
-      - name: Build (macOS ${{ matrix.arch }})
+      - name: Build (macOS arm64 + x86_64)
         if: matrix.platform == 'macos'
         run: |
-          TEST_FLAG="ON"
-          if [ "${{ matrix.run_tests }}" != "true" ]; then
-            TEST_FLAG="OFF"
-          fi
-          NODE_FLAG="OFF"
-          if [ -n "${{ matrix.npm_platform }}" ]; then
-            NODE_FLAG="ON"
-          fi
-          cmake -S . -B build \
+          set -euo pipefail
+          NCPU="$(sysctl -n hw.ncpu)"
+          cmake -S . -B build-arm64 \
             -DWEBR_PROFILE=${{ matrix.profile }} \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }} \
-            -DWEBR_BUILD_TESTS="${TEST_FLAG}" \
-            -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
-          cmake --build build -j "$(sysctl -n hw.ncpu)"
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DWEBR_BUILD_TESTS=ON \
+            -DWEBR_BUILD_NODE_ADDON=ON
+          cmake --build build-arm64 -j "${NCPU}"
+
+          cmake -S . -B build-x86_64 \
+            -DWEBR_PROFILE=${{ matrix.profile }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES=x86_64 \
+            -DWEBR_BUILD_TESTS=OFF \
+            -DWEBR_BUILD_NODE_ADDON=ON
+          cmake --build build-x86_64 -j "${NCPU}"
 
       - name: Build (Windows MSVC x64)
         if: matrix.platform == 'windows'
@@ -169,18 +164,20 @@ jobs:
         if: matrix.run_tests
         shell: bash
         run: |
-          ctest --test-dir build --output-on-failure
           if [ "${{ matrix.platform }}" = "windows" ]; then
+            ctest --test-dir build --output-on-failure
             ./build/webrd.exe --self-test
             WEBR_LIB_PATH="./build/webr.dll" python bindings/python/test_webr_py.py
             WEBR_BIN_PATH="./build/webrd.exe" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
           elif [ "${{ matrix.platform }}" = "macos" ]; then
-            ./build/webrd --self-test
-            WEBR_LIB_PATH="./build/libwebr.dylib" python3 bindings/python/test_webr_py.py
-            if [ -n "${{ matrix.npm_platform }}" ]; then
-              WEBR_BIN_PATH="./build/webrd" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
-            fi
+            ctest --test-dir build-arm64 --output-on-failure
+            ./build-arm64/webrd --self-test
+            WEBR_LIB_PATH="./build-arm64/libwebr.dylib" python3 bindings/python/test_webr_py.py
+            WEBR_BIN_PATH="./build-arm64/webrd" WEBR_NODE_ADDON_PATH="./build-arm64/webr_addon.node" node npm/webr/test/smoke.mjs
+            file build-x86_64/libwebr.dylib build-x86_64/webrd build-x86_64/webr_addon.node
+            lipo -info build-x86_64/libwebr.dylib build-x86_64/webrd build-x86_64/webr_addon.node
           else
+            ctest --test-dir build --output-on-failure
             ./build/webrd --self-test
             WEBR_LIB_PATH="./build/libwebr.so" python3 bindings/python/test_webr_py.py
             if [ -n "${{ matrix.npm_platform }}" ]; then
@@ -188,14 +185,8 @@ jobs:
             fi
           fi
 
-      - name: Verify cross-compiled macOS x86_64 slice
-        if: matrix.platform == 'macos' && !matrix.run_tests
-        run: |
-          file build/libwebr.dylib build/webrd build/webr_addon.node
-          lipo -info build/libwebr.dylib build/webrd build/webr_addon.node
-
-      - name: Package split release archives (Linux & macOS)
-        if: matrix.platform != 'windows'
+      - name: Package split release archives (Linux)
+        if: matrix.platform == 'linux'
         shell: bash
         run: |
           VER="${{ steps.meta.outputs.version }}"
@@ -206,34 +197,21 @@ jobs:
 
           mkdir -p "${DAEMON_STAGE}" "${LIB_STAGE}/lib" "${LIB_STAGE}/include/webr" "${LIB_STAGE}/bindings/python" release-assets
 
-          # 1. Standalone daemon package (webrd only — zero runtime dependency on libwebr)
           cp build/webrd "${DAEMON_STAGE}/webrd"
           cp README.md README.zh-CN.md "${DAEMON_STAGE}/"
 
-          # 2. Shared library SDK package (self-contained libwebr + C11 header + Python binding)
           cp include/webr/webr.h "${LIB_STAGE}/include/webr/webr.h"
           cp bindings/python/webr.py "${LIB_STAGE}/bindings/python/webr.py"
           cp README.md README.zh-CN.md "${LIB_STAGE}/"
+          cp build/libwebr.so "${LIB_STAGE}/lib/libwebr.so"
 
-          if [ "${{ matrix.platform }}" = "linux" ]; then
-            cp build/libwebr.so "${LIB_STAGE}/lib/libwebr.so"
-            strip --strip-all \
-              --remove-section=.comment \
-              --remove-section=.note.gnu.gold-version \
-              "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.so"
-            chmod 0755 "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.so"
-            BIN_BYTES="$(stat -c%s "${DAEMON_STAGE}/webrd")"
-            LIB_BYTES="$(stat -c%s "${LIB_STAGE}/lib/libwebr.so")"
-            LIB_NAME="libwebr.so"
-          else
-            cp build/libwebr.dylib "${LIB_STAGE}/lib/libwebr.dylib"
-            strip -x "${LIB_STAGE}/lib/libwebr.dylib"
-            strip -u -r "${DAEMON_STAGE}/webrd" || strip -x "${DAEMON_STAGE}/webrd"
-            chmod 0755 "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.dylib"
-            BIN_BYTES="$(stat -f%z "${DAEMON_STAGE}/webrd")"
-            LIB_BYTES="$(stat -f%z "${LIB_STAGE}/lib/libwebr.dylib")"
-            LIB_NAME="libwebr.dylib"
-          fi
+          strip --strip-all \
+            --remove-section=.comment \
+            --remove-section=.note.gnu.gold-version \
+            "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.so"
+          chmod 0755 "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.so"
+          BIN_BYTES="$(stat -c%s "${DAEMON_STAGE}/webrd")"
+          LIB_BYTES="$(stat -c%s "${LIB_STAGE}/lib/libwebr.so")"
 
           tar -C dist -czf "release-assets/${DAEMON_PKG}.tar.gz" "${DAEMON_PKG}"
           tar -C dist -czf "release-assets/${LIB_PKG}.tar.gz" "${LIB_PKG}"
@@ -243,9 +221,54 @@ jobs:
           printf '| `%s` | `webrd` (%s) | `%s.tar.gz` |\n' \
             "${{ matrix.artifact_label }}" "${BIN_MIB}" "${DAEMON_PKG}" \
             > "release-assets/size-daemon-${{ matrix.artifact_label }}.md"
-          printf '| `%s` | `%s` (%s) | `%s.tar.gz` |\n' \
-            "${{ matrix.artifact_label }}" "${LIB_NAME}" "${LIB_MIB}" "${LIB_PKG}" \
+          printf '| `%s` | `libwebr.so` (%s) | `%s.tar.gz` |\n' \
+            "${{ matrix.artifact_label }}" "${LIB_MIB}" "${LIB_PKG}" \
             > "release-assets/size-lib-${{ matrix.artifact_label }}.md"
+
+      - name: Package split release archives (macOS arm64 + x86_64)
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${{ steps.meta.outputs.version }}"
+          mkdir -p release-assets
+          for ARCH in arm64 x86_64; do
+            LABEL="macos-${ARCH}-portable"
+            BDIR="build-${ARCH}"
+            DAEMON_PKG="webrd-${VER}-${LABEL}"
+            LIB_PKG="libwebr-${VER}-${LABEL}"
+            DAEMON_STAGE="dist/${DAEMON_PKG}"
+            LIB_STAGE="dist/${LIB_PKG}"
+
+            mkdir -p "${DAEMON_STAGE}" "${LIB_STAGE}/lib" "${LIB_STAGE}/include/webr" "${LIB_STAGE}/bindings/python"
+
+            cp "${BDIR}/webrd" "${DAEMON_STAGE}/webrd"
+            cp README.md README.zh-CN.md "${DAEMON_STAGE}/"
+
+            cp "${BDIR}/libwebr.dylib" "${LIB_STAGE}/lib/libwebr.dylib"
+            cp include/webr/webr.h "${LIB_STAGE}/include/webr/webr.h"
+            cp bindings/python/webr.py "${LIB_STAGE}/bindings/python/webr.py"
+            cp README.md README.zh-CN.md "${LIB_STAGE}/"
+
+            strip -x "${LIB_STAGE}/lib/libwebr.dylib"
+            strip -u -r "${DAEMON_STAGE}/webrd" || strip -x "${DAEMON_STAGE}/webrd"
+            chmod 0755 "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.dylib"
+
+            BIN_BYTES="$(stat -f%z "${DAEMON_STAGE}/webrd")"
+            LIB_BYTES="$(stat -f%z "${LIB_STAGE}/lib/libwebr.dylib")"
+
+            tar -C dist -czf "release-assets/${DAEMON_PKG}.tar.gz" "${DAEMON_PKG}"
+            tar -C dist -czf "release-assets/${LIB_PKG}.tar.gz" "${LIB_PKG}"
+
+            BIN_MIB="$(awk -v b="${BIN_BYTES}" 'BEGIN { printf "%.2f MiB", b / 1048576.0 }')"
+            LIB_MIB="$(awk -v b="${LIB_BYTES}" 'BEGIN { printf "%.2f MiB", b / 1048576.0 }')"
+            printf '| `%s` | `webrd` (%s) | `%s.tar.gz` |\n' \
+              "${LABEL}" "${BIN_MIB}" "${DAEMON_PKG}" \
+              > "release-assets/size-daemon-${LABEL}.md"
+            printf '| `%s` | `libwebr.dylib` (%s) | `%s.tar.gz` |\n' \
+              "${LABEL}" "${LIB_MIB}" "${LIB_PKG}" \
+              > "release-assets/size-lib-${LABEL}.md"
+          done
 
       - name: Package split release archives (Windows)
         if: matrix.platform == 'windows'
@@ -287,31 +310,41 @@ jobs:
         if: matrix.npm_platform != ''
         shell: bash
         run: |
-          OUT="npm-binaries/${{ matrix.npm_platform }}"
-          mkdir -p "${OUT}"
-          if [ "${{ matrix.platform }}" = "windows" ]; then
-            cp build/webrd.exe "${OUT}/webrd.exe"
-            cp build/webr_addon.node "${OUT}/webr_addon.node"
-          elif [ "${{ matrix.platform }}" = "linux" ]; then
-            cp build/webrd "${OUT}/webrd"
-            cp build/webr_addon.node "${OUT}/webr_addon.node"
-            strip --strip-all \
-              --remove-section=.comment \
-              --remove-section=.note.gnu.gold-version \
-              "${OUT}/webrd"
-            strip --strip-unneeded \
-              --remove-section=.comment \
-              --remove-section=.note.gnu.gold-version \
-              "${OUT}/webr_addon.node"
-            chmod 0755 "${OUT}/webrd" "${OUT}/webr_addon.node"
+          set -euo pipefail
+          if [ "${{ matrix.platform }}" = "macos" ]; then
+            for PAIR in "arm64:darwin-arm64" "x86_64:darwin-x64"; do
+              ARCH="${PAIR%%:*}"
+              PLAT="${PAIR##*:}"
+              OUT="npm-binaries/${PLAT}"
+              mkdir -p "${OUT}"
+              cp "build-${ARCH}/webrd" "${OUT}/webrd"
+              cp "build-${ARCH}/webr_addon.node" "${OUT}/webr_addon.node"
+              strip -u -r "${OUT}/webrd" || strip -x "${OUT}/webrd"
+              strip -x "${OUT}/webr_addon.node"
+              chmod 0755 "${OUT}/webrd" "${OUT}/webr_addon.node"
+              ls -lh "${OUT}"
+            done
           else
-            cp build/webrd "${OUT}/webrd"
-            cp build/webr_addon.node "${OUT}/webr_addon.node"
-            strip -u -r "${OUT}/webrd" || strip -x "${OUT}/webrd"
-            strip -x "${OUT}/webr_addon.node"
-            chmod 0755 "${OUT}/webrd" "${OUT}/webr_addon.node"
+            OUT="npm-binaries/${{ matrix.npm_platform }}"
+            mkdir -p "${OUT}"
+            if [ "${{ matrix.platform }}" = "windows" ]; then
+              cp build/webrd.exe "${OUT}/webrd.exe"
+              cp build/webr_addon.node "${OUT}/webr_addon.node"
+            else
+              cp build/webrd "${OUT}/webrd"
+              cp build/webr_addon.node "${OUT}/webr_addon.node"
+              strip --strip-all \
+                --remove-section=.comment \
+                --remove-section=.note.gnu.gold-version \
+                "${OUT}/webrd"
+              strip --strip-unneeded \
+                --remove-section=.comment \
+                --remove-section=.note.gnu.gold-version \
+                "${OUT}/webr_addon.node"
+              chmod 0755 "${OUT}/webrd" "${OUT}/webr_addon.node"
+            fi
+            ls -lh "${OUT}"
           fi
-          ls -lh "${OUT}"
 
       - name: Upload built release artifact
         uses: actions/upload-artifact@v4
@@ -321,11 +354,27 @@ jobs:
           if-no-files-found: error
 
       - name: Upload npm platform binaries (${{ matrix.npm_platform }})
-        if: matrix.npm_platform != ''
+        if: matrix.platform != 'macos' && matrix.npm_platform != ''
         uses: actions/upload-artifact@v4
         with:
           name: npm-bin-${{ matrix.npm_platform }}
           path: npm-binaries/${{ matrix.npm_platform }}/*
+          if-no-files-found: error
+
+      - name: Upload npm platform binaries (darwin-arm64)
+        if: matrix.platform == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-bin-darwin-arm64
+          path: npm-binaries/darwin-arm64/*
+          if-no-files-found: error
+
+      - name: Upload npm platform binaries (darwin-x64)
+        if: matrix.platform == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-bin-darwin-x64
+          path: npm-binaries/darwin-x64/*
           if-no-files-found: error
 
   publish-release:
