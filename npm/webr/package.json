@@ -1,0 +1,70 @@
+{
+  "name": "@agentex-ai/webr",
+  "version": "0.1.0",
+  "description": "2 MB pure-C11 renderless Micro Web Runtime for AI agents — prebuilt CLI daemon (webrd) + zero-compile Node-API native SDK",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/agentex-ai/WebR#readme",
+  "bugs": {
+    "url": "https://github.com/agentex-ai/WebR/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentex-ai/WebR.git",
+    "directory": "npm/webr"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "bin": {
+    "webrd": "./bin/webrd.js",
+    "webr": "./bin/webrd.js"
+  },
+  "main": "./lib/index.cjs",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "keywords": [
+    "webr",
+    "ai-agent",
+    "headless-browser",
+    "micro-web-runtime",
+    "apir",
+    "webmcp",
+    "renderless",
+    "quickjs",
+    "lexbor",
+    "n-api"
+  ],
+  "optionalDependencies": {
+    "@agentex-ai/webr-linux-x64": "0.1.0",
+    "@agentex-ai/webr-darwin-arm64": "0.1.0",
+    "@agentex-ai/webr-darwin-x64": "0.1.0",
+    "@agentex-ai/webr-win32-x64": "0.1.0"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  }
+}

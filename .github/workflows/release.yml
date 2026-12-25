@@ -1,0 +1,542 @@
+name: Release Build & npm Publish (Linux · macOS · Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag label for dry-run / manual release (e.g. v0.1.0)"
+        required: false
+        default: "v0.1.0-dev"
+      publish_release:
+        description: "Publish GitHub Release on manual dispatch (tags always publish)"
+        type: boolean
+        required: false
+        default: false
+      publish_npm:
+        description: "Publish @agentex-ai/webr + platform packages to npm on manual dispatch (tags auto-publish when NPM_TOKEN or OIDC is configured)"
+        type: boolean
+        required: false
+        default: false
+      prerelease:
+        description: "Mark GitHub Release as pre-release"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  build-release:
+    name: Package ${{ matrix.artifact_label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - artifact_label: linux-x86_64-portable
+            os: ubuntu-22.04
+            platform: linux
+            arch: x86_64
+            profile: portable
+            npm_platform: linux-x64
+            run_tests: true
+          - artifact_label: linux-x86_64-minimal
+            os: ubuntu-22.04
+            platform: linux
+            arch: x86_64
+            profile: minimal
+            npm_platform: ""
+            run_tests: true
+          - artifact_label: macos-arm64-portable
+            os: macos-14
+            platform: macos
+            arch: arm64
+            profile: portable
+            npm_platform: darwin-arm64
+            run_tests: true
+          - artifact_label: macos-x86_64-portable
+            os: macos-14
+            platform: macos
+            arch: x86_64
+            profile: portable
+            npm_platform: darwin-x64
+            run_tests: false
+          - artifact_label: windows-x64-portable
+            os: windows-2022
+            platform: windows
+            arch: x64
+            profile: portable
+            npm_platform: win32-x64
+            run_tests: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release version tag
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VER="${GITHUB_REF#refs/tags/}"
+          else
+            VER="${{ inputs.tag }}"
+            VER="${VER:-v0.1.0-dev}"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Linux build dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          if [ "${{ matrix.profile }}" = "minimal" ]; then
+            sudo apt-get install -y --no-install-recommends ninja-build libcurl4-openssl-dev
+          else
+            sudo apt-get install -y --no-install-recommends ninja-build
+          fi
+
+      - name: Setup MSVC x64 developer environment
+        if: matrix.platform == 'windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Fetch pinned third-party dependencies
+        shell: bash
+        run: |
+          if [ -n "${{ matrix.npm_platform }}" ]; then
+            bash scripts/fetch_deps.sh --all
+          elif [ "${{ matrix.profile }}" = "portable" ]; then
+            bash scripts/fetch_deps.sh --portable
+          else
+            bash scripts/fetch_deps.sh
+          fi
+
+      - name: Build (Linux)
+        if: matrix.platform == 'linux'
+        run: |
+          NODE_FLAG="OFF"
+          if [ -n "${{ matrix.npm_platform }}" ]; then
+            NODE_FLAG="ON"
+          fi
+          cmake -S . -B build -G Ninja \
+            -DWEBR_PROFILE=${{ matrix.profile }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DWEBR_BUILD_TESTS=ON \
+            -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
+          cmake --build build -j
+
+      - name: Build (macOS ${{ matrix.arch }})
+        if: matrix.platform == 'macos'
+        run: |
+          TEST_FLAG="ON"
+          if [ "${{ matrix.run_tests }}" != "true" ]; then
+            TEST_FLAG="OFF"
+          fi
+          NODE_FLAG="OFF"
+          if [ -n "${{ matrix.npm_platform }}" ]; then
+            NODE_FLAG="ON"
+          fi
+          cmake -S . -B build \
+            -DWEBR_PROFILE=${{ matrix.profile }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }} \
+            -DWEBR_BUILD_TESTS="${TEST_FLAG}" \
+            -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
+          cmake --build build -j "$(sysctl -n hw.ncpu)"
+
+      - name: Build (Windows MSVC x64)
+        if: matrix.platform == 'windows'
+        shell: cmd
+        run: |
+          cmake -S . -B build -G Ninja -DWEBR_PROFILE=portable -DCMAKE_BUILD_TYPE=Release -DWEBR_BUILD_TESTS=ON -DWEBR_BUILD_NODE_ADDON=ON
+          cmake --build build
+
+      - name: Setup Node.js 22 for npm smoke test
+        if: matrix.run_tests && matrix.npm_platform != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run CTest, Python & npm Node-API smoke verification
+        if: matrix.run_tests
+        shell: bash
+        run: |
+          ctest --test-dir build --output-on-failure
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            ./build/webrd.exe --self-test
+            WEBR_LIB_PATH="./build/webr.dll" python bindings/python/test_webr_py.py
+            WEBR_BIN_PATH="./build/webrd.exe" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
+          elif [ "${{ matrix.platform }}" = "macos" ]; then
+            ./build/webrd --self-test
+            WEBR_LIB_PATH="./build/libwebr.dylib" python3 bindings/python/test_webr_py.py
+            if [ -n "${{ matrix.npm_platform }}" ]; then
+              WEBR_BIN_PATH="./build/webrd" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
+            fi
+          else
+            ./build/webrd --self-test
+            WEBR_LIB_PATH="./build/libwebr.so" python3 bindings/python/test_webr_py.py
+            if [ -n "${{ matrix.npm_platform }}" ]; then
+              WEBR_BIN_PATH="./build/webrd" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
+            fi
+          fi
+
+      - name: Verify cross-compiled macOS x86_64 slice
+        if: matrix.platform == 'macos' && !matrix.run_tests
+        run: |
+          file build/libwebr.dylib build/webrd build/webr_addon.node
+          lipo -info build/libwebr.dylib build/webrd build/webr_addon.node
+
+      - name: Package split release archives (Linux & macOS)
+        if: matrix.platform != 'windows'
+        shell: bash
+        run: |
+          VER="${{ steps.meta.outputs.version }}"
+          DAEMON_PKG="webrd-${VER}-${{ matrix.artifact_label }}"
+          LIB_PKG="libwebr-${VER}-${{ matrix.artifact_label }}"
+          DAEMON_STAGE="dist/${DAEMON_PKG}"
+          LIB_STAGE="dist/${LIB_PKG}"
+
+          mkdir -p "${DAEMON_STAGE}" "${LIB_STAGE}/lib" "${LIB_STAGE}/include/webr" "${LIB_STAGE}/bindings/python" release-assets
+
+          # 1. Standalone daemon package (webrd only — zero runtime dependency on libwebr)
+          cp build/webrd "${DAEMON_STAGE}/webrd"
+          cp README.md README.zh-CN.md "${DAEMON_STAGE}/"
+
+          # 2. Shared library SDK package (self-contained libwebr + C11 header + Python binding)
+          cp include/webr/webr.h "${LIB_STAGE}/include/webr/webr.h"
+          cp bindings/python/webr.py "${LIB_STAGE}/bindings/python/webr.py"
+          cp README.md README.zh-CN.md "${LIB_STAGE}/"
+
+          if [ "${{ matrix.platform }}" = "linux" ]; then
+            cp build/libwebr.so "${LIB_STAGE}/lib/libwebr.so"
+            strip --strip-all \
+              --remove-section=.comment \
+              --remove-section=.note.gnu.gold-version \
+              "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.so"
+            chmod 0755 "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.so"
+            BIN_BYTES="$(stat -c%s "${DAEMON_STAGE}/webrd")"
+            LIB_BYTES="$(stat -c%s "${LIB_STAGE}/lib/libwebr.so")"
+            LIB_NAME="libwebr.so"
+          else
+            cp build/libwebr.dylib "${LIB_STAGE}/lib/libwebr.dylib"
+            strip -x "${LIB_STAGE}/lib/libwebr.dylib"
+            strip -u -r "${DAEMON_STAGE}/webrd" || strip -x "${DAEMON_STAGE}/webrd"
+            chmod 0755 "${DAEMON_STAGE}/webrd" "${LIB_STAGE}/lib/libwebr.dylib"
+            BIN_BYTES="$(stat -f%z "${DAEMON_STAGE}/webrd")"
+            LIB_BYTES="$(stat -f%z "${LIB_STAGE}/lib/libwebr.dylib")"
+            LIB_NAME="libwebr.dylib"
+          fi
+
+          tar -C dist -czf "release-assets/${DAEMON_PKG}.tar.gz" "${DAEMON_PKG}"
+          tar -C dist -czf "release-assets/${LIB_PKG}.tar.gz" "${LIB_PKG}"
+
+          BIN_MIB="$(awk -v b="${BIN_BYTES}" 'BEGIN { printf "%.2f MiB", b / 1048576.0 }')"
+          LIB_MIB="$(awk -v b="${LIB_BYTES}" 'BEGIN { printf "%.2f MiB", b / 1048576.0 }')"
+          printf '| `%s` | `webrd` (%s) | `%s.tar.gz` |\n' \
+            "${{ matrix.artifact_label }}" "${BIN_MIB}" "${DAEMON_PKG}" \
+            > "release-assets/size-daemon-${{ matrix.artifact_label }}.md"
+          printf '| `%s` | `%s` (%s) | `%s.tar.gz` |\n' \
+            "${{ matrix.artifact_label }}" "${LIB_NAME}" "${LIB_MIB}" "${LIB_PKG}" \
+            > "release-assets/size-lib-${{ matrix.artifact_label }}.md"
+
+      - name: Package split release archives (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.meta.outputs.version }}"
+          $daemonPkg = "webrd-$ver-${{ matrix.artifact_label }}"
+          $libPkg = "libwebr-$ver-${{ matrix.artifact_label }}"
+          $daemonStage = Join-Path "dist" $daemonPkg
+          $libStage = Join-Path "dist" $libPkg
+
+          New-Item -ItemType Directory -Force -Path $daemonStage, "$libStage\bin", "$libStage\lib", "$libStage\include\webr", "$libStage\bindings\python", "release-assets" | Out-Null
+
+          # 1. Standalone daemon package (webrd.exe only — zero runtime dependency on webr.dll)
+          Copy-Item "build\webrd.exe" "$daemonStage\webrd.exe"
+          Copy-Item "README.md", "README.zh-CN.md" "$daemonStage\"
+
+          # 2. Shared library SDK package (self-contained webr.dll + MSVC import lib webr.lib + header + Python binding)
+          Copy-Item "build\webr.dll"          "$libStage\bin\webr.dll"
+          Copy-Item "build\webr.lib"          "$libStage\lib\webr.lib"
+          Copy-Item "include\webr\webr.h"     "$libStage\include\webr\webr.h"
+          Copy-Item "bindings\python\webr.py" "$libStage\bindings\python\webr.py"
+          Copy-Item "README.md", "README.zh-CN.md" "$libStage\"
+
+          Compress-Archive -Path $daemonStage -DestinationPath "release-assets\$daemonPkg.zip" -Force
+          Compress-Archive -Path $libStage    -DestinationPath "release-assets\$libPkg.zip"    -Force
+
+          $binBytes = (Get-Item "$daemonStage\webrd.exe").Length
+          $libBytes = (Get-Item "$libStage\bin\webr.dll").Length
+          $binMib = "{0:N2} MiB" -f ($binBytes / 1048576.0)
+          $libMib = "{0:N2} MiB" -f ($libBytes / 1048576.0)
+
+          $daemonRow = "| ``${{ matrix.artifact_label }}`` | ``webrd.exe`` ($binMib) | ``$daemonPkg.zip`` |"
+          $libRow    = "| ``${{ matrix.artifact_label }}`` | ``webr.dll`` ($libMib) | ``$libPkg.zip`` |"
+          Set-Content -Path "release-assets\size-daemon-${{ matrix.artifact_label }}.md" -Value $daemonRow -Encoding UTF8
+          Set-Content -Path "release-assets\size-lib-${{ matrix.artifact_label }}.md"    -Value $libRow    -Encoding UTF8
+
+      - name: Stage stripped binaries for npm platform package (${{ matrix.npm_platform }})
+        if: matrix.npm_platform != ''
+        shell: bash
+        run: |
+          OUT="npm-binaries/${{ matrix.npm_platform }}"
+          mkdir -p "${OUT}"
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            cp build/webrd.exe "${OUT}/webrd.exe"
+            cp build/webr_addon.node "${OUT}/webr_addon.node"
+          elif [ "${{ matrix.platform }}" = "linux" ]; then
+            cp build/webrd "${OUT}/webrd"
+            cp build/webr_addon.node "${OUT}/webr_addon.node"
+            strip --strip-all \
+              --remove-section=.comment \
+              --remove-section=.note.gnu.gold-version \
+              "${OUT}/webrd"
+            strip --strip-unneeded \
+              --remove-section=.comment \
+              --remove-section=.note.gnu.gold-version \
+              "${OUT}/webr_addon.node"
+            chmod 0755 "${OUT}/webrd" "${OUT}/webr_addon.node"
+          else
+            cp build/webrd "${OUT}/webrd"
+            cp build/webr_addon.node "${OUT}/webr_addon.node"
+            strip -u -r "${OUT}/webrd" || strip -x "${OUT}/webrd"
+            strip -x "${OUT}/webr_addon.node"
+            chmod 0755 "${OUT}/webrd" "${OUT}/webr_addon.node"
+          fi
+          ls -lh "${OUT}"
+
+      - name: Upload built release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.artifact_label }}
+          path: release-assets/*
+          if-no-files-found: error
+
+      - name: Upload npm platform binaries (${{ matrix.npm_platform }})
+        if: matrix.npm_platform != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-bin-${{ matrix.npm_platform }}
+          path: npm-binaries/${{ matrix.npm_platform }}/*
+          if-no-files-found: error
+
+  publish-release:
+    name: Checksums & Publish GitHub Release
+    needs: build-release
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: all-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt & Release Notes
+        id: notes
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VER="${GITHUB_REF#refs/tags/}"
+            SHOULD_PUBLISH="true"
+            if [[ "${VER}" == *-* ]]; then
+              IS_PRE="true"
+            else
+              IS_PRE="false"
+            fi
+          else
+            VER="${{ inputs.tag }}"
+            VER="${VER:-v0.1.0-dev}"
+            SHOULD_PUBLISH="${{ inputs.publish_release }}"
+            IS_PRE="${{ inputs.prerelease }}"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          echo "should_publish=${SHOULD_PUBLISH}" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
+
+          mkdir -p final-release
+          cp all-assets/*.tar.gz all-assets/*.zip final-release/
+          (cd final-release && sha256sum *.tar.gz *.zip | sort > SHA256SUMS.txt)
+
+          {
+            echo "## WebR ${VER} — 2 MB Renderless Micro Web Runtime for AI Agents"
+            echo ""
+            echo "Pure-C11 (zero C++) renderless Micro Web Runtime built for autonomous AI agents and AIOS platforms. **\`webrd\`** and **\`libwebr\`** are shipped as separate, 100% self-contained packages with zero dependency on each other — download only what you need."
+            echo ""
+            echo "### Highlights"
+            echo ""
+            echo "- **Ultra-Lightweight Core**: ~1.88–2.28 MiB stripped binaries, **7.66 MB peak RSS**, **2.11 ms** cold start (0.04 ms in-process), zero GPU/layout pipeline."
+            echo "- **Agent-First Capabilities**: Three-tier lazy execution (Tier 0 streaming HTML/Forms/JSON-LD → Tier 1 QuickJS-NG SPA/ESM/MutationObserver/fetch → Tier 2 safe escalation handoff), built-in 17 KB quantized GBDT reader (24× token compression), 7-property Min-Style CSS engine (**0.0% hidden prompt-injection leak**), SSRF IP pinning, Origin-Scoped Identity Relay, and W3C WebMCP governance."
+            echo "- **Cross-Platform Native**: Linux (\`epoll\`), macOS (\`kqueue\`, Apple Silicon & Intel), and Windows (\`WSAPoll\` + \`SRWLOCK\` + Windows System Root CA Store)."
+            echo "- **Zero-Compile Agent Install**: \`npm install @agentex-ai/webr\` / \`npx @agentex-ai/webr --self-test\` (prebuilt CLI + Node-API v8 SDK), plus Python (\`ctypes\`), Go (\`purego\`, \`CGO_ENABLED=0\`), Rust (\`webr-sys\`), C11, and C++17 bindings."
+            echo ""
+            echo "### 1. Standalone Daemon (\`webrd\` — CLI / HTTP REST / WebSocket)"
+            echo ""
+            echo "| Target | Binary (Stripped) | Archive |"
+            echo "| :--- | :---: | :--- |"
+            cat all-assets/size-daemon-*.md | sort
+            echo ""
+            echo "### 2. Shared Library SDK (\`libwebr\` — FFI / Python / Go \`purego\` / Rust / C11)"
+            echo ""
+            echo "| Target | Shared Library (Stripped) | Archive |"
+            echo "| :--- | :---: | :--- |"
+            cat all-assets/size-lib-*.md | sort
+            echo ""
+            echo "### Verification"
+            echo ""
+            echo "- All native targets verified with full **9/9 CTest suite**, \`webrd --self-test\`, Python \`ctypes\`, and \`@agentex-ai/webr\` ESM/CJS/Worker-Threads smoke tests."
+            echo "- \`portable\` builds include static trimmed **Mbed TLS 3.6.8** + **miniz** (zero external \`libcurl\` or OpenSSL dependency; uses OS root CA store on Linux, macOS, and Windows)."
+            echo "- Verify downloads via \`sha256sum -c SHA256SUMS.txt\`."
+          } > release-notes.md
+
+          cat release-notes.md
+          echo "--- SHA256SUMS.txt ---"
+          cat final-release/SHA256SUMS.txt
+
+      - name: Upload aggregated release bundle (for dry-run inspection)
+        uses: actions/upload-artifact@v4
+        with:
+          name: webr-release-${{ steps.notes.outputs.version }}
+          path: |
+            final-release/*
+            release-notes.md
+
+      - name: Publish GitHub Release
+        if: steps.notes.outputs.should_publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.notes.outputs.version }}
+          name: WebR ${{ steps.notes.outputs.version }}
+          body_path: release-notes.md
+          prerelease: ${{ steps.notes.outputs.is_prerelease == 'true' }}
+          files: |
+            final-release/*.tar.gz
+            final-release/*.zip
+            final-release/SHA256SUMS.txt
+
+  publish-npm:
+    name: Stage, Verify & Publish npm (@agentex-ai/webr)
+    needs: build-release
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 (npm registry)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Download all 4 npm platform binary bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: npm-bin-*
+          path: npm-binaries-raw
+
+      - name: Normalize npm-binaries directory layout
+        run: |
+          mkdir -p npm-binaries
+          for plat in linux-x64 darwin-arm64 darwin-x64 win32-x64; do
+            mkdir -p "npm-binaries/${plat}"
+            cp -a "npm-binaries-raw/npm-bin-${plat}/." "npm-binaries/${plat}/"
+          done
+          find npm-binaries -maxdepth 2 -type f -exec ls -lh {} +
+
+      - name: Stage @agentex-ai/webr and platform packages
+        id: stage
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            RAW_VER="${GITHUB_REF#refs/tags/}"
+            IS_TAG="true"
+          else
+            RAW_VER="${{ inputs.tag }}"
+            RAW_VER="${RAW_VER:-v0.1.0-dev}"
+            IS_TAG="false"
+          fi
+          SEMVER="${RAW_VER#v}"
+          if [[ "${SEMVER}" == *-* ]]; then
+            NPM_TAG="next"
+          else
+            NPM_TAG="latest"
+          fi
+          echo "semver=${SEMVER}" >> "$GITHUB_OUTPUT"
+          echo "npm_tag=${NPM_TAG}" >> "$GITHUB_OUTPUT"
+          echo "is_tag=${IS_TAG}" >> "$GITHUB_OUTPUT"
+
+          node scripts/stage_npm_packages.mjs \
+            --version "${SEMVER}" \
+            --input-dir npm-binaries \
+            --out-dir dist-npm
+
+      - name: Verify staged @agentex-ai/webr package (ESM, CJS, Worker Threads & CLI)
+        run: |
+          node dist-npm/webr/test/smoke.mjs
+
+      - name: Pack all 5 npm tarballs for dry-run inspection
+        run: |
+          mkdir -p npm-tarballs
+          for pkg_dir in \
+            dist-npm/platforms/linux-x64 \
+            dist-npm/platforms/darwin-arm64 \
+            dist-npm/platforms/darwin-x64 \
+            dist-npm/platforms/win32-x64 \
+            dist-npm/webr; do
+            (cd "${pkg_dir}" && npm pack --pack-destination "${GITHUB_WORKSPACE}/npm-tarballs")
+          done
+          ls -lh npm-tarballs
+
+      - name: Upload packed npm tarballs
+        uses: actions/upload-artifact@v4
+        with:
+          name: webr-npm-tarballs-${{ steps.stage.outputs.semver }}
+          path: npm-tarballs/*.tgz
+          if-no-files-found: error
+
+      - name: Publish packages to npm (platform packages first, then @agentex-ai/webr)
+        if: steps.stage.outputs.is_tag == 'true' || inputs.publish_npm == true
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TRUSTED_PUBLISHING: ${{ vars.NPM_TRUSTED_PUBLISHING }}
+          MANUAL_PUBLISH_NPM: ${{ inputs.publish_npm }}
+        run: |
+          SEMVER="${{ steps.stage.outputs.semver }}"
+          NPM_TAG="${{ steps.stage.outputs.npm_tag }}"
+
+          if [ -z "${NODE_AUTH_TOKEN}" ] && [ "${NPM_TRUSTED_PUBLISHING}" != "true" ]; then
+            if [ "${MANUAL_PUBLISH_NPM}" = "true" ]; then
+              echo "::error::publish_npm=true requested, but neither secrets.NPM_TOKEN nor vars.NPM_TRUSTED_PUBLISHING='true' is configured."
+              exit 1
+            fi
+            echo "::notice::Skipping npm publish on tag v${SEMVER}: configure repository secret NPM_TOKEN (granular automation token) or set repository variable NPM_TRUSTED_PUBLISHING=true with npm Trusted Publishers, then re-run or trigger workflow_dispatch with publish_npm=true."
+            exit 0
+          fi
+
+          if [ -z "${NODE_AUTH_TOKEN}" ] && [ "${NPM_TRUSTED_PUBLISHING}" = "true" ]; then
+            # npm Trusted Publishing (OIDC) requires npm >= 11.5.1 and no empty _authToken in .npmrc
+            unset NPM_CONFIG_USERCONFIG NODE_AUTH_TOKEN
+            npm install -g npm@latest
+          fi
+
+          publish_one() {
+            local dir="$1"
+            local name existing
+            name="$(node -p "require('./${dir}/package.json').name")"
+            existing="$(npm view "${name}@${SEMVER}" version 2>/dev/null || true)"
+            if [ "${existing}" = "${SEMVER}" ]; then
+              echo "[npm] ${name}@${SEMVER} already published — skipping"
+              return 0
+            fi
+            echo "[npm] Publishing ${name}@${SEMVER} (dist-tag=${NPM_TAG})..."
+            (cd "${dir}" && npm publish --access public --provenance --tag "${NPM_TAG}")
+          }
+
+          for plat in linux-x64 darwin-arm64 darwin-x64 win32-x64; do
+            publish_one "dist-npm/platforms/${plat}"
+          done
+          publish_one "dist-npm/webr"

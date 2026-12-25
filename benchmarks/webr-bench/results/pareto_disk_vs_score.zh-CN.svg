@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif">
+<rect width="980" height="560" rx="12" fill="#0f172a"/>
+<text x="78" y="36" fill="#f8fafc" font-size="18.5" font-weight="700">webr-bench 帕累托前沿图：引擎磁盘体积 vs. Agent 综合评分</text>
+<text x="78" y="58" fill="#94a3b8" font-size="12.5">越靠左上角越优（体积更小、能力更强）| X 轴对数刻度 | 纯引擎二进制/运行包体积</text>
+<rect x="674.9" y="152.0" width="253.1" height="24" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.45" opacity="0.9"/><text x="685.9" y="168.0" fill="#6ee7b7" font-size="11.5" font-weight="600">↖ 帕累托最优区（成本更低 · 评分更高）</text>
+<line x1="78" y1="476.0" x2="938" y2="476.0" stroke="#1e293b" stroke-width="1"/>
+<text x="66" y="480.0" fill="#94a3b8" font-size="11.5" text-anchor="end">0</text>
+<line x1="78" y1="401.7" x2="938" y2="401.7" stroke="#1e293b" stroke-width="1"/>
+<text x="66" y="405.7" fill="#94a3b8" font-size="11.5" text-anchor="end">20</text>
+<line x1="78" y1="327.4" x2="938" y2="327.4" stroke="#1e293b" stroke-width="1"/>
+<text x="66" y="331.4" fill="#94a3b8" font-size="11.5" text-anchor="end">40</text>
+<line x1="78" y1="253.1" x2="938" y2="253.1" stroke="#1e293b" stroke-width="1"/>
+<text x="66" y="257.1" fill="#94a3b8" font-size="11.5" text-anchor="end">60</text>
+<line x1="78" y1="178.9" x2="938" y2="178.9" stroke="#1e293b" stroke-width="1"/>
+<text x="66" y="182.9" fill="#94a3b8" font-size="11.5" text-anchor="end">80</text>
+<line x1="78" y1="104.6" x2="938" y2="104.6" stroke="#1e293b" stroke-width="1"/>
+<text x="66" y="108.6" fill="#94a3b8" font-size="11.5" text-anchor="end">100</text>
+<line x1="133.0" y1="86" x2="133.0" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="133.0" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">2</text>
+<line x1="249.9" y1="86" x2="249.9" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="249.9" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">5</text>
+<line x1="338.3" y1="86" x2="338.3" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="338.3" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">10</text>
+<line x1="455.2" y1="86" x2="455.2" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="455.2" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">25</text>
+<line x1="543.6" y1="86" x2="543.6" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="543.6" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">50</text>
+<line x1="632.1" y1="86" x2="632.1" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="632.1" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">100</text>
+<line x1="749.0" y1="86" x2="749.0" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="749.0" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">250</text>
+<line x1="837.4" y1="86" x2="837.4" y2="476" stroke="#1e293b" stroke-width="1"/>
+<text x="837.4" y="496" fill="#94a3b8" font-size="11.5" text-anchor="middle">500</text>
+<line x1="78" y1="476" x2="938" y2="476" stroke="#475569" stroke-width="1.5"/>
+<line x1="78" y1="86" x2="78" y2="476" stroke="#475569" stroke-width="1.5"/>
+<text x="508.0" y="518" fill="#cbd5e1" font-size="13" font-weight="600" text-anchor="middle">引擎磁盘体积 On-Disk Footprint (MB，对数刻度 · 越小越优)</text>
+<text x="24" y="281.0" fill="#cbd5e1" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(-90 24 281.0)">webr-bench Agent 综合评分 (0–100)</text>
+<polyline points="175.9,362.3 397.2,332.6 594.1,275.4" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.72"/>
+<line x1="594.1" y1="275.4" x2="938" y2="275.4" stroke="#3b82f6" stroke-width="1.3" stroke-dasharray="4,5" opacity="0.4"/>
+<polyline points="125.1,116.1 135.5,104.9" fill="none" stroke="#10b981" stroke-width="2.5" opacity="0.95"/>
+<line x1="135.5" y1="104.9" x2="938" y2="104.9" stroke="#10b981" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.52"/>
+<line x1="125.1" y1="116.1" x2="143.1" y2="122.6" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<line x1="127.1" y1="127.2" x2="145.1" y2="151.7" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<line x1="649.1" y1="281.4" x2="659.1" y2="253.9" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<line x1="648.1" y1="284.7" x2="636.1" y2="303.2" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<line x1="768.0" y1="290.7" x2="756.0" y2="339.2" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<line x1="778.4" y1="294.4" x2="778.4" y2="234.9" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<line x1="781.1" y1="315.2" x2="793.1" y2="331.7" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+<circle cx="135.5" cy="104.9" r="12.5" fill="#10b981" opacity="0.22"/>
+<circle cx="135.5" cy="104.9" r="8.0" fill="#10b981" stroke="#f8fafc" stroke-width="2.0"/>
+<circle cx="125.1" cy="116.1" r="12.5" fill="#10b981" opacity="0.22"/>
+<circle cx="125.1" cy="116.1" r="8.0" fill="#10b981" stroke="#f8fafc" stroke-width="2.0"/>
+<circle cx="127.1" cy="127.2" r="5.8" fill="#34d399" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="594.1" cy="275.4" r="5.8" fill="#3b82f6" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="649.1" cy="281.4" r="5.8" fill="#3b82f6" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="648.1" cy="284.7" r="5.8" fill="#3b82f6" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="768.0" cy="290.7" r="5.8" fill="#f59e0b" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="778.4" cy="294.4" r="5.8" fill="#8b5cf6" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="778.6" cy="297.0" r="5.8" fill="#f59e0b" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="781.1" cy="315.2" r="5.8" fill="#f59e0b" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="397.2" cy="332.6" r="5.8" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="436.9" cy="337.8" r="5.8" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="175.9" cy="362.3" r="5.8" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="343.3" cy="366.8" r="5.8" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+<rect x="150.5" y="82.4" width="166.1" height="16.5" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="153.5" y="94.9" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="start">WebR C11 Portable (99.9)</text>
+<rect x="144.1" y="113.6" width="159.4" height="16.5" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="147.1" y="126.1" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="start">WebR C11 Minimal (96.9)</text>
+<rect x="146.1" y="143.2" width="120.8" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="149.1" y="155.2" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="start">WebR Python (93.9)</text>
+<rect x="443.2" y="249.4" width="140.0" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="580.1" y="261.4" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="end">Lightpanda 1.0 (54.0)</text>
+<rect x="598.7" y="245.4" width="120.8" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="659.1" y="257.4" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="middle">Moli 1.1.35 (52.4)</text>
+<rect x="501.5" y="294.7" width="133.6" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="632.1" y="306.7" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="end">Obscura 0.2.9 (51.5)</text>
+<rect x="570.3" y="330.7" width="184.6" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="752.0" y="342.7" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="end">Playwright (Chromium) (49.9)</text>
+<rect x="689.3" y="226.4" width="178.3" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="778.4" y="238.4" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="middle">Vercel agent-browser (48.9)</text>
+<rect x="791.6" y="279.0" width="171.9" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="794.6" y="291.0" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="start">Playwright (WebKit) (48.2)</text>
+<rect x="794.1" y="323.2" width="178.3" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="797.1" y="335.2" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="start">Playwright (Firefox) (43.3)</text>
+<rect x="239.9" y="310.6" width="146.4" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="383.2" y="322.6" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="end">Readability+BS4 (38.6)</text>
+<rect x="449.9" y="331.8" width="120.8" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="452.9" y="343.8" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="start">Trafilatura (37.2)</text>
+<rect x="188.9" y="356.3" width="108.1" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="191.9" y="368.3" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="start">HTTPX Raw (30.6)</text>
+<rect x="356.3" y="366.8" width="114.5" height="16.0" rx="3" fill="#0f172a" opacity="0.82"/>
+<text x="359.3" y="378.8" fill="#cbd5e1" font-size="11.0" font-weight="500" text-anchor="start">Selectolax (29.4)</text>
+<circle cx="83.0" cy="541.5" r="4.0" fill="#10b981"/>
+<text x="91.5" y="545.0" fill="#cbd5e1" font-size="10.8">WebR (C11 / Py)</text>
+<circle cx="202.5" cy="541.5" r="4.0" fill="#3b82f6"/>
+<text x="211.0" y="545.0" fill="#cbd5e1" font-size="10.8">2026 新兴 Agent 浏览器</text>
+<circle cx="358.2" cy="541.5" r="4.0" fill="#8b5cf6"/>
+<text x="366.7" y="545.0" fill="#cbd5e1" font-size="10.8">Agent CLI</text>
+<circle cx="440.1" cy="541.5" r="4.0" fill="#f59e0b"/>
+<text x="448.6" y="545.0" fill="#cbd5e1" font-size="10.8">经典三大内核</text>
+<circle cx="531.7" cy="541.5" r="4.0" fill="#94a3b8"/>
+<text x="540.2" y="545.0" fill="#cbd5e1" font-size="10.8">静态提取器</text>
+<line x1="607.3" y1="541.5" x2="622.3" y2="541.5" stroke="#10b981" stroke-width="2.4"/>
+<text x="626.3" y="545.0" fill="#cbd5e1" font-size="10.8">全局帕累托前沿</text>
+<line x1="715.4" y1="541.5" x2="730.4" y2="541.5" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="734.4" y="545.0" fill="#cbd5e1" font-size="10.8">非WebR浏览器子前沿</text>
+</svg>

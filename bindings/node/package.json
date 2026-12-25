@@ -1,0 +1,37 @@
+{
+  "name": "webr",
+  "version": "0.1.0",
+  "description": "Node.js N-API bindings for WebR (libwebr C11 ABI v1.0)",
+  "main": "index.js",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "keywords": [
+    "webr",
+    "browser",
+    "agent",
+    "apir",
+    "n-api",
+    "renderless"
+  ],
+  "files": [
+    "index.js",
+    "webr_addon.c",
+    "test_webr_node.js",
+    "build/Release/webr_addon.node"
+  ],
+  "scripts": {
+    "build": "npm run build:linux",
+    "build:linux": "mkdir -p build/Release && NODE_INC=\"${NODE_INCLUDE_DIR:-$(node -p \"const p=require('path'); const d=p.join(p.dirname(process.execPath),'../include/node'); require('fs').existsSync(p.join(d,'node_api.h')) ? d : '/usr/include/node'\" 2>/dev/null || echo /usr/include/node)}\" && gcc -std=c11 -O2 -Wall -Wextra -shared -fPIC -DNODE_GYP_MODULE_NAME=webr_addon -I../../include -I\"$NODE_INC\" webr_addon.c -o build/Release/webr_addon.node -ldl",
+    "build:linux:linked": "mkdir -p build/Release && NODE_INC=\"${NODE_INCLUDE_DIR:-$(node -p \"const p=require('path'); const d=p.join(p.dirname(process.execPath),'../include/node'); require('fs').existsSync(p.join(d,'node_api.h')) ? d : '/usr/include/node'\" 2>/dev/null || echo /usr/include/node)}\" && LIB_DIR=\"${WEBR_LIB_DIR:-/var/tmp/webr-m3-rel}\" && gcc -std=c11 -O2 -Wall -Wextra -shared -fPIC -DNODE_GYP_MODULE_NAME=webr_addon -DWEBR_NODE_LINK_DIRECT -I../../include -I\"$NODE_INC\" webr_addon.c -o build/Release/webr_addon.node -L\"$LIB_DIR\" -Wl,-rpath,\"$LIB_DIR\" -lwebr",
+    "build:gyp": "node-gyp rebuild",
+    "clean": "rm -rf build",
+    "test": "node test_webr_node.js"
+  }
+}

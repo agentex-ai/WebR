@@ -1,0 +1,1 @@
+"""webr-bench adapter package."""

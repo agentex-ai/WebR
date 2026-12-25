@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 594" width="980" height="594" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect width="980" height="594" rx="12" fill="#0f172a"/>
+<text x="26" y="36" fill="#f8fafc" font-size="18" font-weight="700">webr-bench Composite Agent Score Breakdown (0–100 · Zero-Double-Counting 5 Pillars)</text>
+<rect x="26.0" y="50" width="11" height="11" rx="2" fill="#3b82f6"/>
+<text x="42.0" y="60" fill="#cbd5e1" font-size="12">Web Exec (30)</text>
+<rect x="150.5" y="50" width="11" height="11" rx="2" fill="#14b8a6"/>
+<text x="166.5" y="60" fill="#cbd5e1" font-size="12">Reading/Token (15)</text>
+<rect x="309.8" y="50" width="11" height="11" rx="2" fill="#10b981"/>
+<text x="325.8" y="60" fill="#cbd5e1" font-size="12">Security/Gov (20)</text>
+<rect x="462.1" y="50" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="478.1" y="60" fill="#cbd5e1" font-size="12">Speed/Tput (15)</text>
+<rect x="600.5" y="50" width="11" height="11" rx="2" fill="#8b5cf6"/>
+<text x="616.5" y="60" fill="#cbd5e1" font-size="12">Footprint/RAM (20)</text>
+<text x="26" y="98" fill="#64748b" font-size="11.5" font-weight="600">#1</text>
+<text x="203" y="98" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="end">WebR C11 Portable</text>
+<rect x="215" y="85" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="85" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="85" width="103.3" height="18" fill="#14b8a6"/>
+<rect x="525.0" y="85" width="137.8" height="18" fill="#10b981"/>
+<rect x="662.8" y="85" width="103.1" height="18" fill="#f59e0b"/>
+<rect x="765.9" y="85" width="137.5" height="18" fill="#8b5cf6"/>
+<text x="913.4" y="98" fill="#f8fafc" font-size="12.5" font-weight="700">99.9</text>
+<text x="26" y="132" fill="#64748b" font-size="11.5" font-weight="600">#2</text>
+<text x="203" y="132" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="end">WebR C11 Minimal</text>
+<rect x="215" y="119" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="119" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="119" width="103.3" height="18" fill="#14b8a6"/>
+<rect x="525.0" y="119" width="137.8" height="18" fill="#10b981"/>
+<rect x="662.8" y="119" width="90.5" height="18" fill="#f59e0b"/>
+<rect x="753.3" y="119" width="129.5" height="18" fill="#8b5cf6"/>
+<text x="892.8" y="132" fill="#f8fafc" font-size="12.5" font-weight="700">96.9</text>
+<text x="26" y="166" fill="#64748b" font-size="11.5" font-weight="600">#3</text>
+<text x="203" y="166" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="end">WebR Python</text>
+<rect x="215" y="153" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="153" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="153" width="103.3" height="18" fill="#14b8a6"/>
+<rect x="525.0" y="153" width="137.8" height="18" fill="#10b981"/>
+<rect x="662.8" y="153" width="80.3" height="18" fill="#f59e0b"/>
+<rect x="743.2" y="153" width="118.9" height="18" fill="#8b5cf6"/>
+<text x="872.0" y="166" fill="#f8fafc" font-size="12.5" font-weight="700">93.9</text>
+<text x="26" y="200" fill="#64748b" font-size="11.5" font-weight="600">#4</text>
+<text x="203" y="200" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Lightpanda 1.0</text>
+<rect x="215" y="187" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="187" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="187" width="12.8" height="18" fill="#14b8a6"/>
+<rect x="434.5" y="187" width="36.7" height="18" fill="#10b981"/>
+<rect x="471.2" y="187" width="45.5" height="18" fill="#f59e0b"/>
+<rect x="516.8" y="187" width="70.5" height="18" fill="#8b5cf6"/>
+<text x="597.3" y="200" fill="#f8fafc" font-size="12.5" font-weight="700">54.0</text>
+<text x="26" y="234" fill="#64748b" font-size="11.5" font-weight="600">#5</text>
+<text x="203" y="234" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Moli 1.1.35</text>
+<rect x="215" y="221" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="221" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="221" width="12.8" height="18" fill="#14b8a6"/>
+<rect x="434.5" y="221" width="55.1" height="18" fill="#10b981"/>
+<rect x="489.6" y="221" width="39.6" height="18" fill="#f59e0b"/>
+<rect x="529.3" y="221" width="46.6" height="18" fill="#8b5cf6"/>
+<text x="585.9" y="234" fill="#f8fafc" font-size="12.5" font-weight="700">52.4</text>
+<text x="26" y="268" fill="#64748b" font-size="11.5" font-weight="600">#6</text>
+<text x="203" y="268" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Obscura 0.2.9</text>
+<rect x="215" y="255" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="255" width="179.1" height="18" fill="#3b82f6"/>
+<rect x="394.1" y="255" width="12.8" height="18" fill="#14b8a6"/>
+<rect x="407.0" y="255" width="64.3" height="18" fill="#10b981"/>
+<rect x="471.2" y="255" width="37.4" height="18" fill="#f59e0b"/>
+<rect x="508.7" y="255" width="60.9" height="18" fill="#8b5cf6"/>
+<text x="579.6" y="268" fill="#f8fafc" font-size="12.5" font-weight="700">51.5</text>
+<text x="26" y="302" fill="#64748b" font-size="11.5" font-weight="600">#7</text>
+<text x="203" y="302" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Playwright (Chromium)</text>
+<rect x="215" y="289" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="289" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="289" width="12.8" height="18" fill="#14b8a6"/>
+<rect x="434.5" y="289" width="55.1" height="18" fill="#10b981"/>
+<rect x="489.6" y="289" width="54.2" height="18" fill="#f59e0b"/>
+<rect x="543.9" y="289" width="14.7" height="18" fill="#8b5cf6"/>
+<text x="568.5" y="302" fill="#f8fafc" font-size="12.5" font-weight="700">49.9</text>
+<text x="26" y="336" fill="#64748b" font-size="11.5" font-weight="600">#8</text>
+<text x="203" y="336" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Vercel agent-browser</text>
+<rect x="215" y="323" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="323" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="323" width="12.7" height="18" fill="#14b8a6"/>
+<rect x="434.4" y="323" width="72.3" height="18" fill="#10b981"/>
+<rect x="506.8" y="323" width="30.2" height="18" fill="#f59e0b"/>
+<rect x="537.0" y="323" width="14.7" height="18" fill="#8b5cf6"/>
+<text x="561.6" y="336" fill="#f8fafc" font-size="12.5" font-weight="700">48.9</text>
+<text x="26" y="370" fill="#64748b" font-size="11.5" font-weight="600">#9</text>
+<text x="203" y="370" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Playwright (WebKit)</text>
+<rect x="215" y="357" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="357" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="357" width="12.8" height="18" fill="#14b8a6"/>
+<rect x="434.5" y="357" width="55.1" height="18" fill="#10b981"/>
+<rect x="489.6" y="357" width="47.2" height="18" fill="#f59e0b"/>
+<rect x="536.8" y="357" width="10.5" height="18" fill="#8b5cf6"/>
+<text x="557.4" y="370" fill="#f8fafc" font-size="12.5" font-weight="700">48.2</text>
+<text x="26" y="404" fill="#64748b" font-size="11.5" font-weight="600">#10</text>
+<text x="203" y="404" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Playwright (Firefox)</text>
+<rect x="215" y="391" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="391" width="206.7" height="18" fill="#3b82f6"/>
+<rect x="421.7" y="391" width="12.8" height="18" fill="#14b8a6"/>
+<rect x="434.5" y="391" width="55.1" height="18" fill="#10b981"/>
+<rect x="489.6" y="391" width="16.1" height="18" fill="#f59e0b"/>
+<rect x="505.8" y="391" width="7.6" height="18" fill="#8b5cf6"/>
+<text x="523.3" y="404" fill="#f8fafc" font-size="12.5" font-weight="700">43.3</text>
+<text x="26" y="438" fill="#64748b" font-size="11.5" font-weight="600">#11</text>
+<text x="203" y="438" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Readability+BS4</text>
+<rect x="215" y="425" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="425" width="27.6" height="18" fill="#3b82f6"/>
+<rect x="242.6" y="425" width="71.4" height="18" fill="#14b8a6"/>
+<rect x="314.0" y="425" width="18.4" height="18" fill="#10b981"/>
+<rect x="332.4" y="425" width="58.4" height="18" fill="#f59e0b"/>
+<rect x="390.8" y="425" width="90.1" height="18" fill="#8b5cf6"/>
+<text x="490.9" y="438" fill="#f8fafc" font-size="12.5" font-weight="700">38.6</text>
+<text x="26" y="472" fill="#64748b" font-size="11.5" font-weight="600">#12</text>
+<text x="203" y="472" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Trafilatura</text>
+<rect x="215" y="459" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="459" width="103.3" height="18" fill="#14b8a6"/>
+<rect x="318.4" y="459" width="18.4" height="18" fill="#10b981"/>
+<rect x="336.7" y="459" width="52.4" height="18" fill="#f59e0b"/>
+<rect x="389.1" y="459" width="82.4" height="18" fill="#8b5cf6"/>
+<text x="481.5" y="472" fill="#f8fafc" font-size="12.5" font-weight="700">37.2</text>
+<text x="26" y="506" fill="#64748b" font-size="11.5" font-weight="600">#13</text>
+<text x="203" y="506" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">HTTPX Raw</text>
+<rect x="215" y="493" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="493" width="27.6" height="18" fill="#3b82f6"/>
+<rect x="242.6" y="493" width="67.2" height="18" fill="#f59e0b"/>
+<rect x="309.7" y="493" width="116.2" height="18" fill="#8b5cf6"/>
+<text x="436.0" y="506" fill="#f8fafc" font-size="12.5" font-weight="700">30.6</text>
+<text x="26" y="540" fill="#64748b" font-size="11.5" font-weight="600">#14</text>
+<text x="203" y="540" fill="#e2e8f0" font-size="12" font-weight="500" text-anchor="end">Selectolax</text>
+<rect x="215" y="527" width="689" height="18" rx="4" fill="#1e293b"/>
+<rect x="215.0" y="527" width="27.6" height="18" fill="#3b82f6"/>
+<rect x="242.6" y="527" width="12.5" height="18" fill="#14b8a6"/>
+<rect x="255.1" y="527" width="63.8" height="18" fill="#f59e0b"/>
+<rect x="318.9" y="527" width="98.5" height="18" fill="#8b5cf6"/>
+<text x="427.4" y="540" fill="#f8fafc" font-size="12.5" font-weight="700">29.4</text>
+</svg>

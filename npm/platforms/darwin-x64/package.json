@@ -1,0 +1,30 @@
+{
+  "name": "@agentex-ai/webr-darwin-x64",
+  "version": "0.1.0",
+  "description": "Prebuilt macOS x64 (Intel) binaries for @agentex-ai/webr (webrd + webr_addon.node)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/agentex-ai/WebR#readme",
+  "bugs": {
+    "url": "https://github.com/agentex-ai/WebR/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentex-ai/WebR.git",
+    "directory": "npm/platforms/darwin-x64"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "preferUnplugged": true,
+  "files": [
+    "bin/",
+    "native/",
+    "README.md"
+  ]
+}

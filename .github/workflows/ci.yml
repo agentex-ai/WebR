@@ -1,0 +1,206 @@
+name: CI (Linux · macOS · Windows)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64 (portable)
+            os: ubuntu-22.04
+            profile: portable
+            platform: linux
+          - name: Linux x86_64 (minimal)
+            os: ubuntu-22.04
+            profile: minimal
+            platform: linux
+          - name: macOS arm64 (portable)
+            os: macos-14
+            profile: portable
+            platform: macos
+          - name: macOS arm64 (minimal)
+            os: macos-14
+            profile: minimal
+            platform: macos
+          - name: Windows x64 MSVC (portable)
+            os: windows-2022
+            profile: portable
+            platform: windows
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux minimal dependencies
+        if: matrix.platform == 'linux' && matrix.profile == 'minimal'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev ninja-build
+
+      - name: Install Linux portable build tools
+        if: matrix.platform == 'linux' && matrix.profile == 'portable'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build
+
+      - name: Setup MSVC x64 developer environment
+        if: matrix.platform == 'windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Fetch pinned third-party dependencies
+        shell: bash
+        run: |
+          if [ "${{ matrix.profile }}" = "portable" ]; then
+            bash scripts/fetch_deps.sh --all
+          else
+            bash scripts/fetch_deps.sh
+          fi
+
+      - name: Configure & Build (Linux)
+        if: matrix.platform == 'linux'
+        run: |
+          NODE_FLAG="OFF"
+          if [ "${{ matrix.profile }}" = "portable" ]; then
+            NODE_FLAG="ON"
+          fi
+          cmake -S . -B build -G Ninja \
+            -DWEBR_PROFILE=${{ matrix.profile }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DWEBR_BUILD_TESTS=ON \
+            -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
+          cmake --build build -j
+
+      - name: Configure & Build (macOS)
+        if: matrix.platform == 'macos'
+        run: |
+          NODE_FLAG="OFF"
+          if [ "${{ matrix.profile }}" = "portable" ]; then
+            NODE_FLAG="ON"
+          fi
+          cmake -S . -B build \
+            -DWEBR_PROFILE=${{ matrix.profile }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DWEBR_BUILD_TESTS=ON \
+            -DWEBR_BUILD_NODE_ADDON="${NODE_FLAG}"
+          cmake --build build -j "$(sysctl -n hw.ncpu)"
+
+      - name: Configure & Build (Windows MSVC x64)
+        if: matrix.platform == 'windows'
+        shell: cmd
+        run: |
+          cmake -S . -B build -G Ninja -DWEBR_PROFILE=portable -DCMAKE_BUILD_TYPE=Release -DWEBR_BUILD_TESTS=ON -DWEBR_BUILD_NODE_ADDON=ON
+          cmake --build build
+
+      - name: Run CTest suite (9/9)
+        shell: bash
+        run: |
+          ctest --test-dir build --output-on-failure
+
+      - name: Run webrd --self-test
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            ./build/webrd.exe --self-test
+          else
+            ./build/webrd --self-test
+          fi
+
+      - name: Run Python ctypes & npm Node-API smoke tests
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            WEBR_LIB_PATH="./build/webr.dll" python bindings/python/test_webr_py.py
+            WEBR_BIN_PATH="./build/webrd.exe" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
+          elif [ "${{ matrix.platform }}" = "macos" ]; then
+            WEBR_LIB_PATH="./build/libwebr.dylib" python3 bindings/python/test_webr_py.py
+            if [ "${{ matrix.profile }}" = "portable" ]; then
+              WEBR_BIN_PATH="./build/webrd" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
+            fi
+          else
+            WEBR_LIB_PATH="./build/libwebr.so" python3 bindings/python/test_webr_py.py
+            if [ "${{ matrix.profile }}" = "portable" ]; then
+              WEBR_BIN_PATH="./build/webrd" WEBR_NODE_ADDON_PATH="./build/webr_addon.node" node npm/webr/test/smoke.mjs
+            fi
+          fi
+
+      - name: Verify binary size, zero C++ deps & ABI symbol whitelist (Linux)
+        if: matrix.platform == 'linux'
+        run: |
+          if [ "${{ matrix.profile }}" = "portable" ]; then
+            bash scripts/check_size.sh build --milestone portable
+          else
+            bash scripts/check_size.sh build --milestone m3
+          fi
+
+      - name: Verify binary size, zero C++ deps & exports (macOS)
+        if: matrix.platform == 'macos'
+        run: |
+          cp build/libwebr.dylib /tmp/libwebr.dylib
+          cp build/webrd /tmp/webrd
+          strip -x /tmp/libwebr.dylib /tmp/webrd
+          ls -lh /tmp/libwebr.dylib /tmp/webrd
+          otool -L /tmp/libwebr.dylib
+          if otool -L /tmp/libwebr.dylib | grep -qE 'libc\+\+|libstdc\+\+'; then
+            echo "ERROR: C++ runtime dependency detected!" >&2
+            exit 1
+          fi
+          BAD_SYMS="$(nm -gU /tmp/libwebr.dylib | awk '$2 ~ /^[TWDBRS]$/ && $3 !~ /^_webr_/ {print $2, $3}')"
+          if [ -n "${BAD_SYMS}" ]; then
+            echo "ERROR: non-webr_* exported symbol detected:" >&2
+            echo "${BAD_SYMS}" >&2
+            exit 1
+          fi
+          SYM_COUNT="$(nm -gU /tmp/libwebr.dylib | awk '$2 ~ /^[TWDBRS]$/ && $3 ~ /^_webr_/ {c++} END {print c+0}')"
+          echo "macOS ABI & zero-C++ check PASS (${SYM_COUNT} exported _webr_* symbols)"
+          test "${SYM_COUNT}" -ge 31
+
+      - name: Verify binary size & DLL exports (Windows)
+        if: matrix.platform == 'windows'
+        shell: cmd
+        run: |
+          dir build\webr.dll build\webrd.exe
+          dumpbin /exports build\webr.dll | findstr /C:"webr_engine_create" /C:"webr_page_navigate" /C:"webr_version_string"
+
+  sanitizers-linux:
+    name: Linux ASan + UBSan + LSan (portable)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build
+
+      - name: Fetch pinned third-party dependencies
+        run: bash scripts/fetch_deps.sh --portable
+
+      - name: Build with ASan + UBSan
+        run: |
+          cmake -S . -B build-asan -G Ninja \
+            -DWEBR_PROFILE=portable \
+            -DWEBR_ENABLE_SANITIZERS=ON \
+            -DWEBR_BUILD_TESTS=ON
+          cmake --build build-asan -j
+
+      - name: Run CTest under ASan + UBSan + LSan
+        env:
+          ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1:abort_on_error=1"
+          UBSAN_OPTIONS: "print_stacktrace=1:halt_on_error=1"
+        run: |
+          ctest --test-dir build-asan --output-on-failure

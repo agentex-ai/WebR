@@ -1,0 +1,30 @@
+{
+  "name": "@agentex-ai/webr-win32-x64",
+  "version": "0.1.0",
+  "description": "Prebuilt Windows x64 binaries for @agentex-ai/webr (webrd.exe + webr_addon.node)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/agentex-ai/WebR#readme",
+  "bugs": {
+    "url": "https://github.com/agentex-ai/WebR/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentex-ai/WebR.git",
+    "directory": "npm/platforms/win32-x64"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "preferUnplugged": true,
+  "files": [
+    "bin/",
+    "native/",
+    "README.md"
+  ]
+}

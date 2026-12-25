@@ -1,0 +1,11 @@
+[package]
+name = "webr-sys"
+version = "0.1.0"
+edition = "2021"
+description = "Raw C11 ABI FFI bindings for libwebr (WebR headless agent web runtime)"
+license = "MIT OR Apache-2.0"
+links = "webr"
+
+[lib]
+name = "webr_sys"
+path = "src/lib.rs"

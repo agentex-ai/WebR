@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#060B16"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="20" y1="26" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="52%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded micro-kernel chassis -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="7" y="7" width="114" height="114" rx="27" stroke="url(#ring)" stroke-width="2"/>
+
+  <!-- Subtle inner hex/circuit frame -->
+  <path d="M64 18 L104 41 V87 L64 110 L24 87 V41 Z" stroke="#1E293B" stroke-width="1.5" fill="none"/>
+
+  <!-- Geometric 'W' semantic graph monogram -->
+  <path d="M29 44 L44 86 L64 52 L84 86 L99 44"
+        stroke="url(#accent)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Semantic APIR graph nodes at vertices -->
+  <circle cx="29" cy="44" r="5.5" fill="#090E1A" stroke="#34D399" stroke-width="3"/>
+  <circle cx="64" cy="52" r="5.5" fill="#090E1A" stroke="#10B981" stroke-width="3"/>
+  <circle cx="99" cy="44" r="5.5" fill="#090E1A" stroke="#06B6D4" stroke-width="3"/>
+  <circle cx="44" cy="86" r="4.5" fill="#34D399"/>
+  <circle cx="84" cy="86" r="4.5" fill="#06B6D4"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+    global:
+        webr_*;
+    local:
+        *;
+};

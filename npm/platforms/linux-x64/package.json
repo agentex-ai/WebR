@@ -1,0 +1,33 @@
+{
+  "name": "@agentex-ai/webr-linux-x64",
+  "version": "0.1.0",
+  "description": "Prebuilt Linux x64 (glibc) binaries for @agentex-ai/webr (webrd + webr_addon.node)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/agentex-ai/WebR#readme",
+  "bugs": {
+    "url": "https://github.com/agentex-ai/WebR/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentex-ai/WebR.git",
+    "directory": "npm/platforms/linux-x64"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "preferUnplugged": true,
+  "files": [
+    "bin/",
+    "native/",
+    "README.md"
+  ]
+}

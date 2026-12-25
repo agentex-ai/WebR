@@ -1,0 +1,54 @@
+# Build outputs
+build/
+build*/
+out/
+cmake-build-*/
+dist/
+dist-npm/
+npm/platforms/*/bin/
+npm/platforms/*/native/
+npm/**/node_modules/
+*.tgz
+
+# Fetched third-party dependencies (populated by scripts/fetch_deps.sh)
+third_party/
+
+# Compiled binaries and object files
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+*.exe
+*.out
+
+# Debug / profiling / coverage artifacts
+*.dSYM/
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+vgcore.*
+core
+core.*
+
+# Caches, editor & IDE files
+__pycache__/
+*.py[cod]
+.cache/
+.ccache/
+.clangd/
+compile_commands.json
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
