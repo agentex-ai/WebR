@@ -27,11 +27,11 @@ jobs:
             profile: minimal
             platform: linux
           - name: macOS arm64 (portable)
-            os: macos-14
+            os: macos-15
             profile: portable
             platform: macos
           - name: macOS arm64 (minimal)
-            os: macos-14
+            os: macos-15
             profile: minimal
             platform: macos
           - name: Windows x64 MSVC (portable)
@@ -41,7 +41,9 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - name: Install Linux minimal dependencies
         if: matrix.platform == 'linux' && matrix.profile == 'minimal'
@@ -180,7 +182,9 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - name: Install build tools
         run: |

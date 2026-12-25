@@ -53,14 +53,14 @@ jobs:
             npm_platform: ""
             run_tests: true
           - artifact_label: macos-arm64-portable
-            os: macos-14
+            os: macos-15
             platform: macos
             arch: arm64
             profile: portable
             npm_platform: darwin-arm64
             run_tests: true
           - artifact_label: macos-x86_64-portable
-            os: macos-14
+            os: macos-15
             platform: macos
             arch: x86_64
             profile: portable
@@ -76,7 +76,9 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - name: Determine release version tag
         id: meta
@@ -425,7 +427,9 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - name: Setup Node.js 22 (npm registry)
         uses: actions/setup-node@v4
