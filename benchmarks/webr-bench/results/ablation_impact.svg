@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 1140 600" role="img" aria-label="WebR Architectural Ablation Study (webr-bench, 100-Point Scale)">
+<defs>
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1140" height="600" rx="14" fill="#0b1220"/>
+<rect x="1" y="1" width="1138" height="598" rx="13" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text class="font" x="28" y="40" font-size="20" font-weight="700" fill="#f8fafc">WebR Architectural Ablation Study (webr-bench, 100-Point Scale)</text>
+<text class="font" x="28" y="64" font-size="13" fill="#94a3b8">Single-component knockouts on identical local fixtures — every subsystem earns its footprint</text>
+<rect x="28" y="80" width="12" height="12" rx="3" fill="#2563eb"/>
+<text class="font" x="46" y="90" font-size="12" fill="#cbd5e1">Web Exec (30)</text>
+<rect x="196" y="80" width="12" height="12" rx="3" fill="#10b981"/>
+<text class="font" x="214" y="90" font-size="12" fill="#cbd5e1">Reading (15)</text>
+<rect x="364" y="80" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text class="font" x="382" y="90" font-size="12" fill="#cbd5e1">Security (20)</text>
+<rect x="532" y="80" width="12" height="12" rx="3" fill="#8b5cf6"/>
+<text class="font" x="550" y="90" font-size="12" fill="#cbd5e1">Speed (15)</text>
+<rect x="700" y="80" width="12" height="12" rx="3" fill="#06b6d4"/>
+<text class="font" x="718" y="90" font-size="12" fill="#cbd5e1">Footprint (20)</text>
+<line x1="276.0" y1="108" x2="276.0" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="276.0" y="520" text-anchor="middle" font-size="11" fill="#64748b">0</text>
+<line x1="368.5" y1="108" x2="368.5" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="368.5" y="520" text-anchor="middle" font-size="11" fill="#64748b">25</text>
+<line x1="461.0" y1="108" x2="461.0" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="461.0" y="520" text-anchor="middle" font-size="11" fill="#64748b">50</text>
+<line x1="553.5" y1="108" x2="553.5" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="553.5" y="520" text-anchor="middle" font-size="11" fill="#64748b">75</text>
+<line x1="646.0" y1="108" x2="646.0" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="646.0" y="520" text-anchor="middle" font-size="11" fill="#64748b">100</text>
+<text class="font" x="664" y="102" font-size="11.5" font-weight="600" fill="#94a3b8">Score / Δ</text>
+<text class="font" x="744" y="102" font-size="11.5" font-weight="600" fill="#94a3b8">Measured Primary Effect</text>
+<rect x="16" y="112" width="1108" height="48" rx="8" fill="#0f2922" stroke="#10b981" stroke-opacity="0.45"/>
+<text class="font" x="28" y="132" font-size="13" font-weight="700" fill="#34d399">Full WebR Portable</text>
+<text class="mono" x="28" y="149" font-size="11" fill="#94a3b8">12/12 tasks · 2.04 MB</text>
+<rect x="276" y="126" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="126" width="111.0" height="20" fill="#2563eb"/>
+<rect x="387.0" y="126" width="55.5" height="20" fill="#10b981"/>
+<rect x="442.5" y="126" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="516.5" y="126" width="54.5" height="20" fill="#8b5cf6"/>
+<rect x="571.0" y="126" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="133" font-size="13" font-weight="700" fill="#f8fafc">99.7</text>
+<text class="mono" x="664" y="150" font-size="11.5" font-weight="700" fill="#34d399">BASE</text>
+<text class="font" x="744" y="140" font-size="12" fill="#cbd5e1">0% CSS leak · 24.0x comp · 53.6 p/s</text>
+<rect x="16" y="168" width="1108" height="48" rx="8" fill="#111a2e" fill-opacity="0.7"/>
+<text class="font" x="28" y="188" font-size="13" font-weight="600" fill="#e2e8f0">− Min-Style External CSS</text>
+<text class="mono" x="28" y="205" font-size="11" fill="#94a3b8">11/12 tasks · 2.04 MB</text>
+<rect x="276" y="182" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="182" width="111.0" height="20" fill="#2563eb"/>
+<rect x="387.0" y="182" width="55.5" height="20" fill="#10b981"/>
+<rect x="442.5" y="182" width="64.1" height="20" fill="#f59e0b"/>
+<rect x="506.6" y="182" width="44.6" height="20" fill="#8b5cf6"/>
+<rect x="551.2" y="182" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="189" font-size="13" font-weight="700" fill="#f8fafc">94.3</text>
+<text class="mono" x="664" y="206" font-size="11.5" font-weight="700" fill="#f87171">-5.4</text>
+<text class="font" x="744" y="196" font-size="12" fill="#cbd5e1">T04 leak 33.3% · T14 20/50 batch ok</text>
+<text class="font" x="28" y="244" font-size="13" font-weight="600" fill="#e2e8f0">− 17 KB GBDT Reader</text>
+<text class="mono" x="28" y="261" font-size="11" fill="#94a3b8">10/12 tasks · 2.04 MB</text>
+<rect x="276" y="238" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="238" width="111.0" height="20" fill="#2563eb"/>
+<rect x="387.0" y="238" width="11.2" height="20" fill="#10b981"/>
+<rect x="398.2" y="238" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="472.2" y="238" width="53.5" height="20" fill="#8b5cf6"/>
+<rect x="525.8" y="238" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="245" font-size="13" font-weight="700" fill="#f8fafc">87.5</text>
+<text class="mono" x="664" y="262" font-size="11.5" font-weight="700" fill="#f87171">-12.2</text>
+<text class="font" x="744" y="252" font-size="12" fill="#cbd5e1">T01 comp 3.7x · 80% boilerplate</text>
+<rect x="16" y="280" width="1108" height="48" rx="8" fill="#111a2e" fill-opacity="0.7"/>
+<text class="font" x="28" y="300" font-size="13" font-weight="600" fill="#e2e8f0">− Tier-1 QuickJS-NG VM</text>
+<text class="mono" x="28" y="317" font-size="11" fill="#94a3b8">8/12 tasks · 2.04 MB</text>
+<rect x="276" y="294" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="294" width="66.6" height="20" fill="#2563eb"/>
+<rect x="342.6" y="294" width="55.5" height="20" fill="#10b981"/>
+<rect x="398.1" y="294" width="55.5" height="20" fill="#f59e0b"/>
+<rect x="453.6" y="294" width="54.0" height="20" fill="#8b5cf6"/>
+<rect x="507.6" y="294" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="301" font-size="13" font-weight="700" fill="#f8fafc">82.6</text>
+<text class="mono" x="664" y="318" font-size="11.5" font-weight="700" fill="#f87171">-17.1</text>
+<text class="font" x="744" y="308" font-size="12" fill="#cbd5e1">T08–T11 SPAs FAIL · RSS 7.03 MB</text>
+<text class="font" x="28" y="356" font-size="13" font-weight="600" fill="#e2e8f0">− Tier-0 Lazy Fast-Path</text>
+<text class="mono" x="28" y="373" font-size="11" fill="#94a3b8">12/12 tasks · 2.04 MB</text>
+<rect x="276" y="350" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="350" width="111.0" height="20" fill="#2563eb"/>
+<rect x="387.0" y="350" width="55.5" height="20" fill="#10b981"/>
+<rect x="442.5" y="350" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="516.5" y="350" width="31.6" height="20" fill="#8b5cf6"/>
+<rect x="548.1" y="350" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="357" font-size="13" font-weight="700" fill="#f8fafc">93.5</text>
+<text class="mono" x="664" y="374" font-size="11.5" font-weight="700" fill="#f87171">-6.2</text>
+<text class="font" x="744" y="364" font-size="12" fill="#cbd5e1">T14 14.4 vs 53.6 p/s · med 69.4 vs 8.8 ms</text>
+<rect x="16" y="392" width="1108" height="48" rx="8" fill="#111a2e" fill-opacity="0.7"/>
+<text class="font" x="28" y="412" font-size="13" font-weight="600" fill="#e2e8f0">− CJK Legacy Decoders</text>
+<text class="mono" x="28" y="429" font-size="11" fill="#94a3b8">11/12 tasks · 1.81 MB</text>
+<rect x="276" y="406" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="406" width="111.0" height="20" fill="#2563eb"/>
+<rect x="387.0" y="406" width="37.0" height="20" fill="#10b981"/>
+<rect x="424.0" y="406" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="498.0" y="406" width="53.3" height="20" fill="#8b5cf6"/>
+<rect x="551.3" y="406" width="74.0" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="413" font-size="13" font-weight="700" fill="#f8fafc">94.4</text>
+<text class="mono" x="664" y="430" font-size="11.5" font-weight="700" fill="#f87171">-5.3</text>
+<text class="font" x="744" y="420" font-size="12" fill="#cbd5e1">-236 KB disk, but T02 GB18030 recall 0%</text>
+<text class="font" x="28" y="468" font-size="13" font-weight="600" fill="#e2e8f0">− SSRF IP Pinning</text>
+<text class="mono" x="28" y="485" font-size="11" fill="#94a3b8">11/12 tasks · 2.04 MB</text>
+<rect x="276" y="462" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="276.0" y="462" width="111.0" height="20" fill="#2563eb"/>
+<rect x="387.0" y="462" width="55.5" height="20" fill="#10b981"/>
+<rect x="442.5" y="462" width="59.2" height="20" fill="#f59e0b"/>
+<rect x="501.7" y="462" width="52.1" height="20" fill="#8b5cf6"/>
+<rect x="553.8" y="462" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="664" y="469" font-size="13" font-weight="700" fill="#f8fafc">95.0</text>
+<text class="mono" x="664" y="486" font-size="11.5" font-weight="700" fill="#f87171">-4.7</text>
+<text class="font" x="744" y="476" font-size="12" fill="#cbd5e1">T12 SSRF metadata/loopback unprotected (-4.0 sec)</text>
+<text class="font" x="28" y="580" font-size="11" fill="#64748b">Measured on Linux x86_64 native C11 webr_bench_native against deterministic local HTTP/1.1 fixtures | Baseline = WebR Portable (2.04 MiB)</text>
+</svg>

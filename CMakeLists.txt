@@ -677,6 +677,12 @@ if(UNIX AND NOT APPLE)
     target_link_options(webr_shared PRIVATE
         "-Wl,--version-script=${WEBR_VERSION_SCRIPT}"
     )
+elseif(APPLE)
+    set(WEBR_MACOS_EXPORT_LIST "${CMAKE_CURRENT_SOURCE_DIR}/cmake/webr_macos.exp")
+    set_property(TARGET webr_shared APPEND PROPERTY LINK_DEPENDS "${WEBR_MACOS_EXPORT_LIST}")
+    target_link_options(webr_shared PRIVATE
+        "-Wl,-exported_symbols_list,${WEBR_MACOS_EXPORT_LIST}"
+    )
 endif()
 
 # ==============================================================================

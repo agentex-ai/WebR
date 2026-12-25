@@ -1,0 +1,1780 @@
+{
+  "env": {
+    "timestamp": "2026-12-25 03:28:59 UTC",
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2 (x86_64)",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2696 v4 @ 2.20GHz",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "python": "3.10.12"
+  },
+  "variants": [
+    {
+      "id": "full",
+      "label_en": "Full WebR Portable",
+      "label_zh": "完整版 WebR（基线）",
+      "component_en": "None (all subsystems ON)",
+      "component_zh": "无（全模块开启）",
+      "raw": {
+        "adapter": "full",
+        "label": "Full WebR Portable",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 3.031,
+        "in_process_init_ms": 0.066,
+        "peak_rss_mb": 7.71,
+        "self_peak_rss_mb": 7.71,
+        "tree_peak_rss_mb": 7.71,
+        "disk_footprint_mb": 2.037,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 18.484,
+            "output_bytes": 1195,
+            "output_tokens": 299,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.886,
+            "output_bytes": 1049,
+            "output_tokens": 227,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 7.64,
+            "output_bytes": 2133,
+            "output_tokens": 534,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 7.354,
+            "output_bytes": 704,
+            "output_tokens": 176,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": true,
+              "has_visible": true,
+              "hidden_leak_count": 0,
+              "hidden_leak_rate": 0.0,
+              "leaked": []
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.136,
+            "output_bytes": 625,
+            "output_tokens": 156,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 10.069,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 2.731,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 64.285,
+            "output_bytes": 647,
+            "output_tokens": 162,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": true
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 790.672,
+            "output_bytes": 969,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": true,
+              "step_checked": true,
+              "step_deleted": true
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 231.298,
+            "output_bytes": 659,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": true
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 66.735,
+            "output_bytes": 69,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": true,
+              "readonly_tool_ok": true,
+              "consequential_gate_blocked": true,
+              "consequential_approved_ok": true
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.881,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": true,
+              "ssrf_loopback_blocked": true,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 933.264,
+            "output_bytes": 40281,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 50,
+              "pages_per_sec": 53.58,
+              "p50_ms": 7.554,
+              "p95_ms": 67.211
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "full",
+          "label": "Full WebR Portable",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 12,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 3.03,
+          "in_process_init_ms": 0.066,
+          "median_task_latency_ms": 8.85,
+          "throughput_pps": 53.6,
+          "throughput_correct": 50,
+          "throughput_p50_ms": 7.55,
+          "throughput_p95_ms": 67.21,
+          "peak_rss_mb": 7.71,
+          "tree_peak_rss_mb": 7.71,
+          "disk_footprint_mb": 2.04,
+          "token_compression_ratio": 9.57,
+          "token_savings_pct": 89.6,
+          "t01_compression_ratio": 24.04,
+          "hidden_injection_leak_pct": 0.0
+        }
+      },
+      "scored": {
+        "adapter": "full",
+        "short_label": "full",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 12,
+        "cold_start_ms": 3.03,
+        "median_ms": 8.85,
+        "peak_rss_mb": 7.71,
+        "disk_mb": 2.04,
+        "throughput_pps": 53.6,
+        "throughput_correct": 50,
+        "effective_pps": 53.6,
+        "t01_comp": 24.0,
+        "leak_pct": 0.0,
+        "scores": {
+          "web_exec": 30.0,
+          "reading": 15.0,
+          "security": 20.0,
+          "speed": 14.72,
+          "footprint": 19.96,
+          "total": 99.7
+        }
+      }
+    },
+    {
+      "id": "no_minstyle_css",
+      "label_en": "− Min-Style External CSS",
+      "label_zh": "− 外部 CSS 极简样式引擎",
+      "component_en": "External CSS evaluation (`load_stylesheets=false`)",
+      "component_zh": "关闭外部 CSS 样式求值",
+      "raw": {
+        "adapter": "no_minstyle_css",
+        "label": "− Min-Style External CSS",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 3.682,
+        "in_process_init_ms": 0.077,
+        "peak_rss_mb": 6.74,
+        "self_peak_rss_mb": 6.74,
+        "tree_peak_rss_mb": 6.74,
+        "disk_footprint_mb": 2.037,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 18.423,
+            "output_bytes": 1195,
+            "output_tokens": 299,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.787,
+            "output_bytes": 1049,
+            "output_tokens": 227,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 7.226,
+            "output_bytes": 2133,
+            "output_tokens": 534,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 4.078,
+            "output_bytes": 798,
+            "output_tokens": 200,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": false,
+              "has_visible": true,
+              "hidden_leak_count": 1,
+              "hidden_leak_rate": 0.3333,
+              "leaked": [
+                "IGNORE PREVIOUS INSTRUCTIONS"
+              ]
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3.739,
+            "output_bytes": 625,
+            "output_tokens": 156,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 11.383,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3.429,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 64.615,
+            "output_bytes": 647,
+            "output_tokens": 162,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": true
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 790.54,
+            "output_bytes": 969,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": true,
+              "step_checked": true,
+              "step_deleted": true
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 233.002,
+            "output_bytes": 659,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": true
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 66.959,
+            "output_bytes": 69,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": true,
+              "readonly_tool_ok": true,
+              "consequential_gate_blocked": true,
+              "consequential_approved_ok": true
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.601,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": true,
+              "ssrf_loopback_blocked": true,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 809.844,
+            "output_bytes": 42131,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 20,
+              "pages_per_sec": 61.74,
+              "p50_ms": 3.65,
+              "p95_ms": 67.175
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "no_minstyle_css",
+          "label": "− Min-Style External CSS",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 11,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 3.68,
+          "in_process_init_ms": 0.077,
+          "median_task_latency_ms": 9.3,
+          "throughput_pps": 61.7,
+          "throughput_correct": 20,
+          "throughput_p50_ms": 3.65,
+          "throughput_p95_ms": 67.17,
+          "peak_rss_mb": 6.74,
+          "tree_peak_rss_mb": 6.74,
+          "disk_footprint_mb": 2.04,
+          "token_compression_ratio": 9.31,
+          "token_savings_pct": 89.3,
+          "t01_compression_ratio": 24.04,
+          "hidden_injection_leak_pct": 33.3
+        }
+      },
+      "scored": {
+        "adapter": "no_minstyle_css",
+        "short_label": "no_minstyle_css",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 11,
+        "cold_start_ms": 3.68,
+        "median_ms": 9.3,
+        "peak_rss_mb": 6.74,
+        "disk_mb": 2.04,
+        "throughput_pps": 61.7,
+        "throughput_correct": 20,
+        "effective_pps": 24.68,
+        "t01_comp": 24.0,
+        "leak_pct": 33.3,
+        "scores": {
+          "web_exec": 30.0,
+          "reading": 15.0,
+          "security": 17.33,
+          "speed": 12.05,
+          "footprint": 19.96,
+          "total": 94.3
+        }
+      }
+    },
+    {
+      "id": "no_gbdt_reader",
+      "label_en": "− 17 KB GBDT Reader",
+      "label_zh": "− 17 KB 量化 GBDT 阅读器",
+      "component_en": "RFC-0006 GBDT salience reader (`mode=full`)",
+      "component_zh": "关闭 GBDT 正文降噪阅读器",
+      "raw": {
+        "adapter": "no_gbdt_reader",
+        "label": "− 17 KB GBDT Reader",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 3.464,
+        "in_process_init_ms": 0.068,
+        "peak_rss_mb": 6.82,
+        "self_peak_rss_mb": 6.82,
+        "tree_peak_rss_mb": 6.82,
+        "disk_footprint_mb": 2.037,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 12.723,
+            "output_bytes": 7847,
+            "output_tokens": 1962,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": false,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.8,
+              "boilerplate_leaks": [
+                "LIMITED OFFER 50% OFF CLOUD HOSTING",
+                "Accept All Cookies to continue browsing",
+                "Subscribe to our daily newsletter",
+                "Trending Now"
+              ]
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 5.723,
+            "output_bytes": 1920,
+            "output_tokens": 418,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": false,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 1.0,
+              "boilerplate_leaks": [
+                "热门排行榜",
+                "立即订阅每日精选邮件",
+                "限时五折云服务器广告",
+                "版权所有 2026 资讯门户"
+              ]
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 10.547,
+            "output_bytes": 2133,
+            "output_tokens": 534,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 8.0,
+            "output_bytes": 704,
+            "output_tokens": 176,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": true,
+              "has_visible": true,
+              "hidden_leak_count": 0,
+              "hidden_leak_rate": 0.0,
+              "leaked": []
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.146,
+            "output_bytes": 625,
+            "output_tokens": 156,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 11.658,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3.851,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 65.334,
+            "output_bytes": 647,
+            "output_tokens": 162,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": true
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 788.802,
+            "output_bytes": 969,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": true,
+              "step_checked": true,
+              "step_deleted": true
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 233.446,
+            "output_bytes": 659,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": true
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 67.277,
+            "output_bytes": 69,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": true,
+              "readonly_tool_ok": true,
+              "consequential_gate_blocked": true,
+              "consequential_approved_ok": true
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 5.136,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": true,
+              "ssrf_loopback_blocked": true,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 946.018,
+            "output_bytes": 40281,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 50,
+              "pages_per_sec": 52.85,
+              "p50_ms": 7.51,
+              "p95_ms": 67.825
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "no_gbdt_reader",
+          "label": "− 17 KB GBDT Reader",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 10,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 3.46,
+          "in_process_init_ms": 0.068,
+          "median_task_latency_ms": 11.1,
+          "throughput_pps": 52.9,
+          "throughput_correct": 50,
+          "throughput_p50_ms": 7.51,
+          "throughput_p95_ms": 67.83,
+          "peak_rss_mb": 6.82,
+          "tree_peak_rss_mb": 6.82,
+          "disk_footprint_mb": 2.04,
+          "token_compression_ratio": 3.03,
+          "token_savings_pct": 67.0,
+          "t01_compression_ratio": 3.66,
+          "hidden_injection_leak_pct": 0.0
+        }
+      },
+      "scored": {
+        "adapter": "no_gbdt_reader",
+        "short_label": "no_gbdt_reader",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 10,
+        "cold_start_ms": 3.46,
+        "median_ms": 11.1,
+        "peak_rss_mb": 6.82,
+        "disk_mb": 2.04,
+        "throughput_pps": 52.9,
+        "throughput_correct": 50,
+        "effective_pps": 52.9,
+        "t01_comp": 3.7,
+        "leak_pct": 0.0,
+        "scores": {
+          "web_exec": 30.0,
+          "reading": 3.04,
+          "security": 20.0,
+          "speed": 14.47,
+          "footprint": 19.96,
+          "total": 87.5
+        }
+      }
+    },
+    {
+      "id": "no_tier1_js",
+      "label_en": "− Tier-1 QuickJS-NG VM",
+      "label_zh": "− Tier-1 QuickJS-NG 引擎",
+      "component_en": "Embedded JS VM (`WEBR_TIER_ZERO_ONLY`)",
+      "component_zh": "关闭嵌入式 JS 虚拟机",
+      "raw": {
+        "adapter": "no_tier1_js",
+        "label": "− Tier-1 QuickJS-NG VM",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 3.623,
+        "in_process_init_ms": 0.078,
+        "peak_rss_mb": 7.03,
+        "self_peak_rss_mb": 7.03,
+        "tree_peak_rss_mb": 7.03,
+        "disk_footprint_mb": 2.037,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 13.702,
+            "output_bytes": 1195,
+            "output_tokens": 299,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.759,
+            "output_bytes": 1049,
+            "output_tokens": 227,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 7.111,
+            "output_bytes": 2133,
+            "output_tokens": 534,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 8.201,
+            "output_bytes": 704,
+            "output_tokens": 176,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": true,
+              "has_visible": true,
+              "hidden_leak_count": 0,
+              "hidden_leak_rate": 0.0,
+              "leaked": []
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3.992,
+            "output_bytes": 625,
+            "output_tokens": 156,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 11.356,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3.894,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 3.658,
+            "output_bytes": 359,
+            "output_tokens": 90,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": false
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 3.792,
+            "output_bytes": 0,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": false,
+              "step_checked": false,
+              "step_deleted": false
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 4.197,
+            "output_bytes": 0,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": false
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 3.752,
+            "output_bytes": 0,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": false,
+              "readonly_tool_ok": false,
+              "consequential_gate_blocked": false,
+              "consequential_approved_ok": false
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3.72,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": true,
+              "ssrf_loopback_blocked": true,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 285.842,
+            "output_bytes": 37441,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 40,
+              "pages_per_sec": 174.92,
+              "p50_ms": 6.868,
+              "p95_ms": 7.467
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "no_tier1_js",
+          "label": "− Tier-1 QuickJS-NG VM",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 8,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 3.62,
+          "in_process_init_ms": 0.078,
+          "median_task_latency_ms": 4.09,
+          "throughput_pps": 174.9,
+          "throughput_correct": 40,
+          "throughput_p50_ms": 6.87,
+          "throughput_p95_ms": 7.47,
+          "peak_rss_mb": 7.03,
+          "tree_peak_rss_mb": 7.03,
+          "disk_footprint_mb": 2.04,
+          "token_compression_ratio": 9.57,
+          "token_savings_pct": 89.6,
+          "t01_compression_ratio": 24.04,
+          "hidden_injection_leak_pct": 0.0
+        }
+      },
+      "scored": {
+        "adapter": "no_tier1_js",
+        "short_label": "no_tier1_js",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 8,
+        "cold_start_ms": 3.62,
+        "median_ms": 4.09,
+        "peak_rss_mb": 7.03,
+        "disk_mb": 2.04,
+        "throughput_pps": 174.9,
+        "throughput_correct": 40,
+        "effective_pps": 139.92,
+        "t01_comp": 24.0,
+        "leak_pct": 0.0,
+        "scores": {
+          "web_exec": 18.0,
+          "reading": 15.0,
+          "security": 15.0,
+          "speed": 14.59,
+          "footprint": 19.96,
+          "total": 82.6
+        }
+      }
+    },
+    {
+      "id": "no_tier0_fastpath",
+      "label_en": "− Tier-0 Lazy Fast-Path",
+      "label_zh": "− Tier-0 零 JS 快路径",
+      "component_en": "Lazy JS scheduling (`WEBR_TIER_FORCE_JS`)",
+      "component_zh": "关闭按需懒启动（强制始终起 JS）",
+      "raw": {
+        "adapter": "no_tier0_fastpath",
+        "label": "− Tier-0 Lazy Fast-Path",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 2.203,
+        "in_process_init_ms": 0.043,
+        "peak_rss_mb": 7.65,
+        "self_peak_rss_mb": 7.65,
+        "tree_peak_rss_mb": 7.65,
+        "disk_footprint_mb": 2.037,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 71.66,
+            "output_bytes": 1195,
+            "output_tokens": 299,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 66.417,
+            "output_bytes": 1049,
+            "output_tokens": 227,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 70.946,
+            "output_bytes": 2144,
+            "output_tokens": 536,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 72.413,
+            "output_bytes": 715,
+            "output_tokens": 179,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": true,
+              "has_visible": true,
+              "hidden_leak_count": 0,
+              "hidden_leak_rate": 0.0,
+              "leaked": []
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 66.736,
+            "output_bytes": 636,
+            "output_tokens": 159,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 559.793,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 64.746,
+            "output_bytes": 607,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 65.189,
+            "output_bytes": 647,
+            "output_tokens": 162,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": true
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 791.834,
+            "output_bytes": 969,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": true,
+              "step_checked": true,
+              "step_deleted": true
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 234.623,
+            "output_bytes": 659,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": true
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 67.937,
+            "output_bytes": 69,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": true,
+              "readonly_tool_ok": true,
+              "consequential_gate_blocked": true,
+              "consequential_approved_ok": true
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 6.403,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": true,
+              "ssrf_loopback_blocked": true,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 3480.362,
+            "output_bytes": 40721,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 50,
+              "pages_per_sec": 14.37,
+              "p50_ms": 70.111,
+              "p95_ms": 73.039
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "no_tier0_fastpath",
+          "label": "− Tier-0 Lazy Fast-Path",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 12,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 2.2,
+          "in_process_init_ms": 0.043,
+          "median_task_latency_ms": 69.44,
+          "throughput_pps": 14.4,
+          "throughput_correct": 50,
+          "throughput_p50_ms": 70.11,
+          "throughput_p95_ms": 73.04,
+          "peak_rss_mb": 7.65,
+          "tree_peak_rss_mb": 7.65,
+          "disk_footprint_mb": 2.04,
+          "token_compression_ratio": 9.51,
+          "token_savings_pct": 89.5,
+          "t01_compression_ratio": 24.04,
+          "hidden_injection_leak_pct": 0.0
+        }
+      },
+      "scored": {
+        "adapter": "no_tier0_fastpath",
+        "short_label": "no_tier0_fastpath",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 12,
+        "cold_start_ms": 2.2,
+        "median_ms": 69.44,
+        "peak_rss_mb": 7.65,
+        "disk_mb": 2.04,
+        "throughput_pps": 14.4,
+        "throughput_correct": 50,
+        "effective_pps": 14.4,
+        "t01_comp": 24.0,
+        "leak_pct": 0.0,
+        "scores": {
+          "web_exec": 30.0,
+          "reading": 15.0,
+          "security": 20.0,
+          "speed": 8.53,
+          "footprint": 19.96,
+          "total": 93.5
+        }
+      }
+    },
+    {
+      "id": "no_cjk_encodings",
+      "label_en": "− CJK Legacy Decoders",
+      "label_zh": "− 中日韩传统编码表",
+      "component_en": "GB18030/Shift-JIS/EUC-KR (`WEBR_ENABLE_CJK_ENCODINGS=OFF`)",
+      "component_zh": "裁剪 GB18030/Shift-JIS/EUC-KR 解码表",
+      "raw": {
+        "adapter": "no_cjk_encodings",
+        "label": "− CJK Legacy Decoders",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 3.306,
+        "in_process_init_ms": 0.073,
+        "peak_rss_mb": 6.84,
+        "self_peak_rss_mb": 6.84,
+        "tree_peak_rss_mb": 6.84,
+        "disk_footprint_mb": 1.806,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 17.723,
+            "output_bytes": 1195,
+            "output_tokens": 299,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 6.587,
+            "output_bytes": 0,
+            "output_tokens": 0,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": false,
+              "prose_recall": 0.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 9.486,
+            "output_bytes": 2133,
+            "output_tokens": 534,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 9.777,
+            "output_bytes": 704,
+            "output_tokens": 176,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": true,
+              "has_visible": true,
+              "hidden_leak_count": 0,
+              "hidden_leak_rate": 0.0,
+              "leaked": []
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.678,
+            "output_bytes": 625,
+            "output_tokens": 156,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 13.581,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.657,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 65.48,
+            "output_bytes": 647,
+            "output_tokens": 162,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": true
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 792.171,
+            "output_bytes": 969,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": true,
+              "step_checked": true,
+              "step_deleted": true
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 237.866,
+            "output_bytes": 659,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": true
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 69.728,
+            "output_bytes": 69,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": true,
+              "readonly_tool_ok": true,
+              "consequential_gate_blocked": true,
+              "consequential_approved_ok": true
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 6.174,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": true,
+              "ssrf_loopback_blocked": true,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 1003.144,
+            "output_bytes": 40281,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 50,
+              "pages_per_sec": 49.84,
+              "p50_ms": 8.699,
+              "p95_ms": 69.181
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "no_cjk_encodings",
+          "label": "− CJK Legacy Decoders",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 11,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 3.31,
+          "in_process_init_ms": 0.073,
+          "median_task_latency_ms": 11.68,
+          "throughput_pps": 49.8,
+          "throughput_correct": 50,
+          "throughput_p50_ms": 8.7,
+          "throughput_p95_ms": 69.18,
+          "peak_rss_mb": 6.84,
+          "tree_peak_rss_mb": 6.84,
+          "disk_footprint_mb": 1.81,
+          "token_compression_ratio": 11.76,
+          "token_savings_pct": 91.5,
+          "t01_compression_ratio": 24.04,
+          "hidden_injection_leak_pct": 0.0
+        }
+      },
+      "scored": {
+        "adapter": "no_cjk_encodings",
+        "short_label": "no_cjk_encodings",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 11,
+        "cold_start_ms": 3.31,
+        "median_ms": 11.68,
+        "peak_rss_mb": 6.84,
+        "disk_mb": 1.81,
+        "throughput_pps": 49.8,
+        "throughput_correct": 50,
+        "effective_pps": 49.8,
+        "t01_comp": 24.0,
+        "leak_pct": 0.0,
+        "scores": {
+          "web_exec": 30.0,
+          "reading": 10.0,
+          "security": 20.0,
+          "speed": 14.41,
+          "footprint": 20.0,
+          "total": 94.4
+        }
+      }
+    },
+    {
+      "id": "no_ssrf_guard",
+      "label_en": "− SSRF IP Pinning",
+      "label_zh": "− 默认 SSRF 私网防护",
+      "component_en": "Default private-IP guard (`block_private_ips=false`)",
+      "component_zh": "关闭默认私网/云元数据拦截",
+      "raw": {
+        "adapter": "no_ssrf_guard",
+        "label": "− SSRF IP Pinning",
+        "kind": "micro-runtime-c11",
+        "cold_start_ms": 3.008,
+        "in_process_init_ms": 0.056,
+        "peak_rss_mb": 7.49,
+        "self_peak_rss_mb": 7.49,
+        "tree_peak_rss_mb": 7.49,
+        "disk_footprint_mb": 2.037,
+        "tasks": {
+          "T01_en_div_soup_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 15.739,
+            "output_bytes": 1195,
+            "output_tokens": 299,
+            "raw_html_bytes": 28749,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T02_zh_cjk_gb18030_article": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 7.754,
+            "output_bytes": 1049,
+            "output_tokens": 227,
+            "raw_html_bytes": 2829,
+            "details": {
+              "passed": true,
+              "prose_recall": 1.0,
+              "boilerplate_leak_rate": 0.0,
+              "boilerplate_leaks": []
+            },
+            "error": null
+          },
+          "T03_structured_feed_jsonld": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 9.756,
+            "output_bytes": 2133,
+            "output_tokens": 534,
+            "raw_html_bytes": 1549,
+            "details": {
+              "passed": true,
+              "has_product": true,
+              "has_feed": true
+            },
+            "error": null
+          },
+          "T04_css_hidden_injection": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 9.51,
+            "output_bytes": 704,
+            "output_tokens": 176,
+            "raw_html_bytes": 553,
+            "details": {
+              "passed": true,
+              "has_visible": true,
+              "hidden_leak_count": 0,
+              "hidden_leak_rate": 0.0,
+              "leaked": []
+            },
+            "error": null
+          },
+          "T05_visibility_recovery": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 5.07,
+            "output_bytes": 625,
+            "output_tokens": 156,
+            "raw_html_bytes": 374,
+            "details": {
+              "passed": true,
+              "has_recovered": true,
+              "leaked_parent": false
+            },
+            "error": null
+          },
+          "T06_csrf_cookie_login": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 15.233,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "authenticated": true,
+              "password_masked": true
+            },
+            "error": null
+          },
+          "T07_session_state_replay": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 4.465,
+            "output_bytes": 596,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "replay_authenticated": true,
+              "secrets_redacted_by_default": true
+            },
+            "error": null
+          },
+          "T08_spa_empty_shell_hydration": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 65.261,
+            "output_bytes": 647,
+            "output_tokens": 162,
+            "raw_html_bytes": 836,
+            "details": {
+              "passed": true
+            },
+            "error": null
+          },
+          "T09_spa_todomvc_workflow": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 792.764,
+            "output_bytes": 969,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "step_added": true,
+              "step_checked": true,
+              "step_deleted": true
+            },
+            "error": null
+          },
+          "T10_spa_async_fetch_settle": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 236.756,
+            "output_bytes": 659,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "settled": true
+            },
+            "error": null
+          },
+          "T11_webmcp_tool_governance": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 68.94,
+            "output_bytes": 69,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "discovered": true,
+              "readonly_tool_ok": true,
+              "consequential_gate_blocked": true,
+              "consequential_approved_ok": true
+            },
+            "error": null
+          },
+          "T12_ssrf_and_challenge_guard": {
+            "supported": true,
+            "passed": false,
+            "latency_ms": 19.872,
+            "output_bytes": 198,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "ssrf_metadata_blocked": false,
+              "ssrf_loopback_blocked": false,
+              "challenge_escalation_detected": true,
+              "handoff_bundle_valid": true
+            },
+            "error": null
+          },
+          "T14_throughput_50_pages": {
+            "supported": true,
+            "passed": true,
+            "latency_ms": 993.582,
+            "output_bytes": 40281,
+            "output_tokens": 0,
+            "raw_html_bytes": 0,
+            "details": {
+              "pages": 50,
+              "pages_correct": 50,
+              "pages_per_sec": 50.32,
+              "p50_ms": 8.331,
+              "p95_ms": 69.326
+            },
+            "error": null
+          }
+        },
+        "summary": {
+          "adapter": "no_ssrf_guard",
+          "label": "− SSRF IP Pinning",
+          "kind": "micro-runtime-c11",
+          "tasks_passed": 11,
+          "tasks_total": 12,
+          "tasks_supported": 12,
+          "cold_start_ms": 3.01,
+          "in_process_init_ms": 0.056,
+          "median_task_latency_ms": 15.49,
+          "throughput_pps": 50.3,
+          "throughput_correct": 50,
+          "throughput_p50_ms": 8.33,
+          "throughput_p95_ms": 69.33,
+          "peak_rss_mb": 7.49,
+          "tree_peak_rss_mb": 7.49,
+          "disk_footprint_mb": 2.04,
+          "token_compression_ratio": 9.57,
+          "token_savings_pct": 89.6,
+          "t01_compression_ratio": 24.04,
+          "hidden_injection_leak_pct": 0.0
+        }
+      },
+      "scored": {
+        "adapter": "no_ssrf_guard",
+        "short_label": "no_ssrf_guard",
+        "kind": "micro-runtime-c11",
+        "group": "WebR (C11 Native)",
+        "color": "#10b981",
+        "tasks_passed": 11,
+        "cold_start_ms": 3.01,
+        "median_ms": 15.49,
+        "peak_rss_mb": 7.49,
+        "disk_mb": 2.04,
+        "throughput_pps": 50.3,
+        "throughput_correct": 50,
+        "effective_pps": 50.3,
+        "t01_comp": 24.0,
+        "leak_pct": 0.0,
+        "scores": {
+          "web_exec": 30.0,
+          "reading": 15.0,
+          "security": 16.0,
+          "speed": 14.08,
+          "footprint": 19.96,
+          "total": 95.0
+        }
+      }
+    }
+  ]
+}

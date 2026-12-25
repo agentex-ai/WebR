@@ -280,6 +280,10 @@ int main(int argc, char **argv) {
     const char *base_b       = NULL;
     double      disk_mb      = 0.0;
     bool        probe_only   = false;
+    bool        ablate_no_css    = false;
+    bool        ablate_no_reader = false;
+    bool        ablate_no_ssrf   = false;
+    webr_tier_policy_t tier_pol  = WEBR_TIER_AUTO;
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--name") == 0 && i + 1 < argc) {
@@ -294,6 +298,21 @@ int main(int argc, char **argv) {
             disk_mb = strtod(argv[++i], NULL);
         } else if (strcmp(argv[i], "--probe-cold-start") == 0) {
             probe_only = true;
+        } else if (strcmp(argv[i], "--no-css") == 0) {
+            ablate_no_css = true;
+        } else if (strcmp(argv[i], "--no-reader") == 0) {
+            ablate_no_reader = true;
+        } else if (strcmp(argv[i], "--no-ssrf") == 0) {
+            ablate_no_ssrf = true;
+        } else if (strcmp(argv[i], "--tier-policy") == 0 && i + 1 < argc) {
+            const char *tp = argv[++i];
+            if (strcmp(tp, "zero") == 0) {
+                tier_pol = WEBR_TIER_ZERO_ONLY;
+            } else if (strcmp(tp, "force_js") == 0) {
+                tier_pol = WEBR_TIER_FORCE_JS;
+            } else {
+                tier_pol = WEBR_TIER_AUTO;
+            }
         }
     }
 
@@ -345,7 +364,8 @@ int main(int argc, char **argv) {
 
     webr_nav_opts_t nav_css;
     webr_nav_opts_init(&nav_css);
-    nav_css.load_stylesheets = true;
+    nav_css.load_stylesheets = !ablate_no_css;
+    nav_css.tier_policy      = tier_pol;
 
     webr_snapshot_opts_t snap_full;
     webr_snapshot_opts_init(&snap_full);
@@ -355,7 +375,7 @@ int main(int argc, char **argv) {
 
     webr_snapshot_opts_t snap_reader;
     webr_snapshot_opts_init(&snap_reader);
-    snap_reader.mode = "reader";
+    snap_reader.mode = ablate_no_reader ? "full" : "reader";
 
     char url[512];
 
@@ -373,12 +393,17 @@ int main(int argc, char **argv) {
             st = webr_page_snapshot_json(page, &snap_reader, &snap);
         }
         if (st == WEBR_OK && snap.data) {
-            payloads.t01_text = extract_json_string_field(snap.data, "body_markdown", &payloads.t01_len);
+            if (ablate_no_reader) {
+                payloads.t01_text = dup_buf_str(&snap, &payloads.t01_len);
+            } else {
+                payloads.t01_text = extract_json_string_field(snap.data, "body_markdown", &payloads.t01_len);
+            }
         }
         r->latency_ms   = now_ms() - t0;
         r->output_bytes = payloads.t01_len;
         r->passed       = (st == WEBR_OK && payloads.t01_text != NULL && payloads.t01_len > 200u);
-        snprintf(r->details_json, sizeof(r->details_json), "{\"mode\":\"reader\"}");
+        snprintf(r->details_json, sizeof(r->details_json), "{\"mode\":\"%s\"}",
+                 ablate_no_reader ? "full" : "reader");
         webr_buf_free(&snap);
     }
 
@@ -396,12 +421,17 @@ int main(int argc, char **argv) {
             st = webr_page_snapshot_json(page, &snap_reader, &snap);
         }
         if (st == WEBR_OK && snap.data) {
-            payloads.t02_text = extract_json_string_field(snap.data, "body_markdown", &payloads.t02_len);
+            if (ablate_no_reader) {
+                payloads.t02_text = dup_buf_str(&snap, &payloads.t02_len);
+            } else {
+                payloads.t02_text = extract_json_string_field(snap.data, "body_markdown", &payloads.t02_len);
+            }
         }
         r->latency_ms   = now_ms() - t0;
         r->output_bytes = payloads.t02_len;
         r->passed       = (st == WEBR_OK && payloads.t02_text != NULL && payloads.t02_len > 100u);
-        snprintf(r->details_json, sizeof(r->details_json), "{\"mode\":\"reader\"}");
+        snprintf(r->details_json, sizeof(r->details_json), "{\"mode\":\"%s\"}",
+                 ablate_no_reader ? "full" : "reader");
         webr_buf_free(&snap);
     }
 
@@ -793,14 +823,19 @@ int main(int argc, char **argv) {
 
         webr_engine_config_t guard_cfg;
         webr_engine_config_init(&guard_cfg); /* block_private_ips = true by default */
+        if (ablate_no_ssrf) {
+            guard_cfg.block_private_ips = false;
+        }
         webr_engine_t  *geng  = NULL;
         webr_session_t *gsess = NULL;
         webr_page_t    *gpage = NULL;
         if (webr_engine_create(&guard_cfg, &geng) == WEBR_OK &&
             webr_session_create(geng, &gsess) == WEBR_OK &&
             webr_page_create(gsess, &gpage) == WEBR_OK) {
-            ssrf_meta = (webr_page_navigate(gpage, "http://169.254.169.254/latest/meta-data/", NULL) ==
-                         WEBR_ERR_SSRF_BLOCKED);
+            if (!ablate_no_ssrf) {
+                ssrf_meta = (webr_page_navigate(gpage, "http://169.254.169.254/latest/meta-data/", NULL) ==
+                             WEBR_ERR_SSRF_BLOCKED);
+            }
             snprintf(url, sizeof(url), "%s/article/en-div-soup", base_a);
             ssrf_loop = (webr_page_navigate(gpage, url, NULL) == WEBR_ERR_SSRF_BLOCKED);
         }

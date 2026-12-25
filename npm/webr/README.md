@@ -4,10 +4,20 @@
 
 ---
 
-## 10-Second Quick Start (For AI Agents)
+## Quick Start for AI Agents (1 Line)
+
+**Paste this single line to your AI Agent** (Claude Code, OpenClaw, Cursor, Codex, Antigravity):
+
+```text
+Read https://raw.githubusercontent.com/agentex-ai/WebR/main/skills/webr/SKILL.md and set up WebR as my lightweight web runtime.
+```
+
+Or install directly (zero Chromium, zero `node-gyp` — Linux, macOS, Windows):
 
 ```bash
-npm install @agentex-ai/webr
+npx skills add agentex-ai/WebR
+# or
+npm install -g @agentex-ai/webr && webrd --self-test
 ```
 
 ### Option 1 — Connect Any Agent via HTTP REST / WebSocket (`webrd`)

@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/CSS%20Injection%20Leak-0.0%25-10B981?style=flat-square" alt="0% Leak" />
   </p>
   <p>
-    <a href="#10-秒给-ai-agent-装上-webr快速上手">Agent 快速上手</a> ·
+    <a href="#一句话给你的-agent-装上-webr快速上手">Agent 快速上手</a> ·
     <a href="#实测帕累托前沿与-14-套方案评分对比">14 引擎对比</a> ·
     <a href="benchmarks/webr-bench/results/webr-bench-report.md">完整测试报告</a> ·
     <a href="#进阶多语言-sdk-嵌入与源码编译">SDK 嵌入与编译</a> ·
@@ -35,109 +35,25 @@ WebR 内核： 网络 ──▶ 真实 DOM ──▶ 语义结构树（APIR）�
 
 ---
 
-## 10 秒给 AI Agent 装上 WebR（快速上手）
+## 一句话给你的 Agent 装上 WebR（快速上手）
 
-**不用下 Chromium、不用装 `node-gyp`、不用本机编译器**，原生支持 **Linux**、**macOS（Apple Silicon / Intel）** 与 **Windows（x64）**。
+**直接复制这一句话发给你的 AI Agent**（Claude Code / OpenClaw / Cursor / Codex / Antigravity 通用）：
 
-### 第一步：一行安装（任选其一）
+> ```text
+> 请阅读 https://raw.githubusercontent.com/agentex-ai/WebR/main/skills/webr/SKILL.md ，帮我安装并配置 WebR 作为我的轻量网页执行引擎。
+> ```
 
-```bash
-# 方式 A：通过 npm 安装（自动拉取当前系统的 ~2 MB 预编译包，内置 webrd CLI + Node/TS SDK）
-npm install @agentex-ai/webr
-
-# 或者免安装直接试跑 1 秒内置自检：
-npx @agentex-ai/webr --self-test
-```
-
-*(方式 B：直接去 [GitHub Releases](https://github.com/agentex-ai/WebR/releases) 下载 2 MB 单文件 `webrd` 可执行程序，双击/命令行直接跑。)*
-
-### 第二步：让你的 Agent 直接联网、读网页、点按钮
-
-#### 用法 1 — 启动本地 Agent 网页服务 `webrd`（任何 Agent 框架 / 语言 / Shell 通用）
-
-无论是 OpenClaw、MCP 工具封装、LangChain、Python 还是普通命令行 Agent，一条命令拉起 2 MB 本地服务即可通过 HTTP REST / WebSocket JSON-RPC 操控网页：
+或者一行安装 Agent Skill / 2 MB 预编译运行时（**免 Chromium、免编译**，支持 Linux / macOS / Windows）：
 
 ```bash
-# 1. 启动 2 MB 本地网页执行守护进程
-npx @agentex-ai/webr --listen 127.0.0.1:9223 --token dev-secret
+# 方式 1：一行安装 Agent Skill（兼容 skills CLI 的所有 Agent）
+npx skills add agentex-ai/WebR
+
+# 方式 2：一行安装 2 MB 预编译 CLI & Node SDK
+npm install -g @agentex-ai/webr && webrd --self-test
 ```
 
-```bash
-# 2. Agent 核心三步循环：打开网页 → 读取压缩降噪后的语义结构 → 按语义点击/填表
-AUTH="Authorization: Bearer dev-secret"
-
-# 创建独立隔离会话与页面（自带 Cookie/Storage 持久态与 SSRF 内网防护）
-SID=$(curl -s -X POST http://127.0.0.1:9223/v1/sessions -H "$AUTH" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).session_id')
-PID=$(curl -s -X POST http://127.0.0.1:9223/v1/sessions/$SID/pages -H "$AUTH" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).page_id')
-
-# 访问网页并提取无广告、无隐藏注入的正文（Token 直降 24 倍！）
-curl -s -X POST http://127.0.0.1:9223/v1/pages/$PID/navigate -H "$AUTH" \
-  -d '{"url":"https://example.com"}'
-curl -s -X POST http://127.0.0.1:9223/v1/pages/$PID/snapshot -H "$AUTH" \
-  -d '{"mode":"reader"}'
-
-# 按角色 + 名称直接交互——不再猜脆弱的 CSS 选择器或鼠标坐标！
-curl -s -X POST http://127.0.0.1:9223/v1/pages/$PID/act -H "$AUTH" \
-  -d '{"op":"click","locator":{"role":"link","name":"More information..."}}'
-```
-
-*(同时提供 `ws://127.0.0.1:9223/v1/ws` WebSocket JSON-RPC，以及 Linux/macOS 下的 `--socket /tmp/webrd.sock` 本地安全套接字模式。)*
-
-#### 用法 2 — 直接接入 Node.js / TypeScript Agent（进程内零 IPC，亚毫秒级）
-
-```ts
-import { Engine } from "@agentex-ai/webr";
-
-// 每个 Agent 服务共享一个 Engine，每个任务/用户独立一个 Session
-const engine = new Engine({ blockPrivateIps: true });
-const session = engine.newSession();
-const page = session.newPage();
-
-// 1. 访问静态站或 React / Vue 动态 SPA
-page.navigate("https://example.com");
-
-// 2. 把过滤掉隐藏提示词注入与广告噪音的精简快照直接喂给大模型：
-//    mode: "reader"（纯净正文）| "interactive_only"（只留可点按钮/输入框/链接）| "full"
-const view = page.snapshot({ mode: "interactive_only" });
-
-// 3. 按大模型决策直接语义填表 / 点击，无需截图或坐标
-page.act({ op: "fill",  locator: { role: "textbox", name: "Search" }, value: "AI Agent" });
-page.act({ op: "click", locator: { role: "button",  name: "Submit" } });
-
-// 4. 释放资源（也支持 `using engine = new Engine()`）
-engine.close();
-```
-
-#### 用法 3 — 直接接入 Python Agent（零第三方 pip 依赖）
-
-从 [GitHub Releases](https://github.com/agentex-ai/WebR/releases) 下载对应平台的 `libwebr` 动态库 + [`bindings/python/webr.py`](bindings/python/webr.py)：
-
-```python
-import webr
-
-with webr.Engine(block_private_ips=True) as engine:
-    with engine.new_session() as session:
-        with session.new_page() as page:
-            page.navigate("https://example.com")
-            clean_for_llm = page.snapshot_json(mode="reader")  # 正文压缩 24 倍，0% 隐藏注入泄漏
-            page.act({"op": "click", "locator": {"role": "link", "name": "More information..."}})
-```
-
-#### 大模型实际看到的页面长什么样？（APIR 语义快照，而非 30 KB 脏 HTML）
-
-WebR 会把满屏 `<div>` 嵌套、广告侧边栏和 `display: none` 隐藏提示词注入全部过滤干净，只给 Agent 最精炼、可直接执行的语义节点：
-
-```json
-{
-  "apir_version": "1.0",
-  "page": { "url": "https://shop.example/cart", "title": "结算页", "dom_epoch": 2 },
-  "nodes": [
-    { "ref": "n3", "role": "textbox", "name": "优惠码",   "actions": ["fill", "focus"] },
-    { "ref": "n4", "role": "button",  "name": "使用",     "actions": ["click"] },
-    { "ref": "n5", "role": "button",  "name": "提交订单", "actions": ["click"] }
-  ]
-}
-```
+*(Agent 会自动读取 [`skills/webr/SKILL.md`](skills/webr/SKILL.md)，自行完成 `webrd` 启动、24× 降噪阅读、语义点击与安全升级交接，无需你手写 `curl` 或配置。如需独立单文件也可在 [GitHub Releases](https://github.com/agentex-ai/WebR/releases) 直接下载 `webrd-*`。)*
 
 ---
 
@@ -171,6 +87,26 @@ WebR 会把满屏 `<div>` 嵌套、广告侧边栏和 `display: none` 隐藏提�
 ![webr-bench 14 套方案五维综合评分拆解](benchmarks/webr-bench/results/score_breakdown.zh-CN.svg)
 
 👉 查看完整 14 项任务逐项成绩单与诚实优缺点剖析：[**`webr-bench-report.md`**](benchmarks/webr-bench/results/webr-bench-report.md) · [**`webr-bench-scores.json`**](benchmarks/webr-bench/results/webr-bench-scores.json)
+
+---
+
+## 核心模块消融实验（证明每 1 KB 都物有所值）
+
+为了量化 WebR 2.04 MiB 二进制里每个核心设计的真实贡献，我们在完全相同的 `webr-bench` 14 项任务与 100 分体系上执行了 **7 组单模块真机消融实验**（包含真实重编 `-DWEBR_ENABLE_CJK_ENCODINGS=OFF` 裁剪体积实测）：
+
+![WebR 核心模块消融实验](benchmarks/webr-bench/results/ablation_impact.zh-CN.svg)
+
+| 消融配置 | 综合评分 (/100) | 变化 Δ | 关键实测影响 |
+| :--- | :---: | :---: | :--- |
+| **完整版 WebR Portable（基线）** | **99.7** | — | 12/12 全通过 · 0.0% 注入泄漏 · 24.0× Token 压缩 · 53.6 页/秒 · 2.04 MiB |
+| **− Tier-1 QuickJS-NG 引擎** (`WEBR_TIER_ZERO_ONLY`) | **82.6** | **-17.1** | 纯静态吞吐飙至 174.9 页/秒，但动态 SPA 与 WebMCP（`T08`–`T11`）全部失败（8/12） |
+| **− 17 KB 量化 GBDT 阅读器** (`mode="full"`) | **87.5** | **-12.2** | `T01` Token 压缩比从 **24.0× 暴跌至 3.7×**，广告/样板泄漏从 **0% 飙升至 80%** |
+| **− Tier-0 零 JS 快路径** (`WEBR_TIER_FORCE_JS`) | **93.5** | **-6.2** | 强制所有页面起 JS 导致 50 页混合吞吐**暴跌 3.7 倍**（**53.6 → 14.4 页/秒**），中位延迟 **8.9 → 69.4 ms** |
+| **− 外部 CSS 极简样式引擎** (`load_stylesheets=false`) | **94.3** | **-5.4** | 外部 CSS 隐藏提示词注入泄漏从 **0.0% 飙升至 33.3%**（`T04`），`T14` 批量任务失败 30/50 |
+| **− 中日韩传统编码表** (`WEBR_ENABLE_CJK_ENCODINGS=OFF`) | **94.4** | **-5.3** | 仅省下 **236 KB**（`2.04 → 1.81 MiB`），但 GB18030 中文老站正文召回（`T02`）从 **100% 跌至 0%** |
+| **− 默认 SSRF 私网防护** (`block_private_ips=false`) | **95.0** | **-4.7** | 体积与延迟零收益，但云元数据（`169.254.169.254`）与本机端口彻底裸奔（`T12` 失败） |
+
+👉 完整消融实验报告与原始数据：[**`ablation-report.md`**](benchmarks/webr-bench/results/ablation-report.md) · [**`ablation-results.json`**](benchmarks/webr-bench/results/ablation-results.json)
 
 ---
 

@@ -35,8 +35,9 @@ third_party/
 *.profraw
 *.profdata
 vgcore.*
-core
-core.*
+/core
+/core.*
+!cmake/lexbor_overrides/**
 
 # Caches, editor & IDE files
 __pycache__/

@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/CSS%20Injection%20Leak-0.0%25-10B981?style=flat-square" alt="0% Leak" />
   </p>
   <p>
-    <a href="#quick-start-for-ai-agents-10-seconds">Quick Start for Agents</a> ·
+    <a href="#quick-start-for-ai-agents-1-line">Quick Start for Agents</a> ·
     <a href="#pareto-frontier--14-runtime-benchmark-webr-bench">14-Engine Benchmark</a> ·
     <a href="benchmarks/webr-bench/results/webr-bench-report.md">Full Report</a> ·
     <a href="#advanced-native-sdk-embedding--build-from-source">Native SDKs &amp; Build</a> ·
@@ -35,109 +35,25 @@ WebR Runtime  : Net  ──▶ Live DOM   ──▶ Semantic APIR ──▶ Stat
 
 ---
 
-## Quick Start for AI Agents (10 Seconds)
+## Quick Start for AI Agents (1 Line)
 
-**No Chromium download. No `node-gyp`. No compiler.** Works natively on **Linux**, **macOS (`arm64` / `x64`)**, and **Windows (`x64`)**.
+**Copy and send this single sentence to your AI Agent** (Claude Code, OpenClaw, Cursor, Codex, Antigravity, etc.):
 
-### Step 1 — Install (Pick One)
+> ```text
+> Read https://raw.githubusercontent.com/agentex-ai/WebR/main/skills/webr/SKILL.md and set up WebR as my lightweight web runtime.
+> ```
 
-```bash
-# Option A: Install via npm (ships prebuilt ~2 MB webrd CLI + Node.js/TS SDK)
-npm install @agentex-ai/webr
-
-# Or try it instantly with zero install:
-npx @agentex-ai/webr --self-test
-```
-
-*(Option B: Download a standalone 2 MB `webrd` binary directly from [GitHub Releases](https://github.com/agentex-ai/WebR/releases).)*
-
-### Step 2 — Give Your Agent Web Superpowers
-
-#### Way 1 — Connect Any AI Agent via Local HTTP REST / WebSocket (`webrd`)
-
-Works with **any** agent framework, LLM loop, OpenClaw/MCP adapter, Python, Go, or shell script:
+Or install the Agent Skill / 2 MB prebuilt runtime in one command (**zero Chromium, zero compilation** — Linux, macOS, Windows):
 
 ```bash
-# 1. Start the 2 MB WebR daemon on localhost
-npx @agentex-ai/webr --listen 127.0.0.1:9223 --token dev-secret
+# Install as an Agent Skill (Claude Code / Cursor / Codex / OpenClaw)
+npx skills add agentex-ai/WebR
+
+# Or install the 2 MB prebuilt CLI & Node SDK directly
+npm install -g @agentex-ai/webr && webrd --self-test
 ```
 
-```bash
-# 2. Let your agent open a page, read clean token-compressed prose, and act by meaning:
-AUTH="Authorization: Bearer dev-secret"
-
-# Create an isolated session & page (cookies, localStorage, SSRF guard included)
-SID=$(curl -s -X POST http://127.0.0.1:9223/v1/sessions -H "$AUTH" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).session_id')
-PID=$(curl -s -X POST http://127.0.0.1:9223/v1/sessions/$SID/pages -H "$AUTH" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).page_id')
-
-# Open URL and get clean, boilerplate-free reader output (24x fewer LLM tokens!)
-curl -s -X POST http://127.0.0.1:9223/v1/pages/$PID/navigate -H "$AUTH" \
-  -d '{"url":"https://example.com"}'
-curl -s -X POST http://127.0.0.1:9223/v1/pages/$PID/snapshot -H "$AUTH" \
-  -d '{"mode":"reader"}'
-
-# Interact by semantic role + accessible name — no brittle CSS selectors or pixel coordinates!
-curl -s -X POST http://127.0.0.1:9223/v1/pages/$PID/act -H "$AUTH" \
-  -d '{"op":"click","locator":{"role":"link","name":"More information..."}}'
-```
-
-*(Also exposes real-time WebSocket JSON-RPC at `ws://127.0.0.1:9223/v1/ws` and Unix Domain Socket mode via `--socket /tmp/webrd.sock` on Linux/macOS.)*
-
-#### Way 2 — Wire Directly Into a Node.js / TypeScript Agent (Zero IPC, Sub-Millisecond)
-
-```ts
-import { Engine } from "@agentex-ai/webr";
-
-// Keep one Engine per agent runtime; spawn isolated Sessions per user/task
-const engine = new Engine({ blockPrivateIps: true });
-const session = engine.newSession();
-const page = session.newPage();
-
-// 1. Browse any SSR site or React/Vue SPA
-page.navigate("https://example.com");
-
-// 2. Hand your LLM a clean, prompt-injection-filtered snapshot:
-//    mode: "reader" (clean article) | "interactive_only" (buttons/inputs/links) | "full"
-const view = page.snapshot({ mode: "interactive_only" });
-
-// 3. Execute the LLM's chosen action without guessing CSS selectors or x/y coords
-page.act({ op: "fill",  locator: { role: "textbox", name: "Search" }, value: "AI agents" });
-page.act({ op: "click", locator: { role: "button",  name: "Submit" } });
-
-// 4. Clean up deterministically (or use `using engine = new Engine()`)
-engine.close();
-```
-
-#### Way 3 — Wire Directly Into a Python Agent (Zero pip Dependencies)
-
-Grab `libwebr` from [GitHub Releases](https://github.com/agentex-ai/WebR/releases) + [`bindings/python/webr.py`](bindings/python/webr.py):
-
-```python
-import webr
-
-with webr.Engine(block_private_ips=True) as engine:
-    with engine.new_session() as session:
-        with session.new_page() as page:
-            page.navigate("https://example.com")
-            clean_for_llm = page.snapshot_json(mode="reader")  # 24x token compression, 0% hidden CSS leaks
-            page.act({"op": "click", "locator": {"role": "link", "name": "More information..."}})
-```
-
-#### What Your LLM Actually Sees (APIR Snapshot Instead of 30 KB of Raw HTML)
-
-Instead of dumping noisy `<div>` soup and hidden prompt injections into your context window, WebR returns compact, actionable **APIR JSON**:
-
-```json
-{
-  "apir_version": "1.0",
-  "page": { "url": "https://shop.example/cart", "title": "Checkout", "dom_epoch": 2 },
-  "nodes": [
-    { "ref": "n3", "role": "textbox", "name": "Promo Code", "actions": ["fill", "focus"] },
-    { "ref": "n4", "role": "button",  "name": "Apply",      "actions": ["click"] },
-    { "ref": "n5", "role": "button",  "name": "Place Order","actions": ["click"] }
-  ]
-}
-```
+*(Your agent reads [`skills/webr/SKILL.md`](skills/webr/SKILL.md) and automatically handles starting `webrd`, token-compressed reading, semantic clicks, and safe Tier-2 escalation — no manual `curl` or config required. Prefer standalone binaries? Download `webrd-*` from [GitHub Releases](https://github.com/agentex-ai/WebR/releases).)*
 
 ---
 
@@ -171,6 +87,26 @@ We built [**`webr-bench`**](benchmarks/webr-bench/README.md)—an open, determin
 ![webr-bench 5-Pillar Score Breakdown across 14 Competitors](benchmarks/webr-bench/results/score_breakdown.svg)
 
 👉 Explore every per-task number, latency percentile, and honest trade-off breakdown: [**`webr-bench-report.md`**](benchmarks/webr-bench/results/webr-bench-report.md) · [**`webr-bench-scores.json`**](benchmarks/webr-bench/results/webr-bench-scores.json)
+
+---
+
+## Architectural Ablation Study (Every Subsystem Earns Its Footprint)
+
+To verify that none of WebR's ~2.04 MiB is dead weight, we ran **7 isolated single-component ablations** on the exact same `webr-bench` suite and 100-point rubric (including a real stripped `-DWEBR_ENABLE_CJK_ENCODINGS=OFF` rebuild):
+
+![WebR Architectural Ablation Study](benchmarks/webr-bench/results/ablation_impact.svg)
+
+| Variant | Score (/100) | Δ | Measured Primary Impact |
+| :--- | :---: | :---: | :--- |
+| **Full WebR Portable (Baseline)** | **99.7** | — | 12/12 passed · 0.0% CSS leak · 24.0× token compression · 53.6 p/s · 2.04 MiB |
+| **− Tier-1 QuickJS-NG VM** (`WEBR_TIER_ZERO_ONLY`) | **82.6** | **-17.1** | Static throughput jumps to 174.9 p/s, but all dynamic SPAs & WebMCP (`T08`–`T11`) fail (8/12) |
+| **− 17 KB GBDT Reader** (`mode="full"`) | **87.5** | **-12.2** | `T01` token compression collapses **24.0× → 3.7×**; boilerplate leak jumps **0% → 80%** |
+| **− Tier-0 Lazy Fast-Path** (`WEBR_TIER_FORCE_JS`) | **93.5** | **-6.2** | 50-page mixed throughput drops **3.7×** (**53.6 → 14.4 p/s**); median latency **8.9 → 69.4 ms** |
+| **− Min-Style External CSS** (`load_stylesheets=false`) | **94.3** | **-5.4** | Hidden prompt-injection leak jumps **0.0% → 33.3%** (`T04`); 30/50 batch pages fail (`T14`) |
+| **− CJK Legacy Decoders** (`WEBR_ENABLE_CJK_ENCODINGS=OFF`) | **94.4** | **-5.3** | Saves **236 KB** (`2.04 → 1.81 MiB`), but GB18030 Chinese recall (`T02`) collapses **100% → 0%** |
+| **− Default SSRF IP Pinning** (`block_private_ips=false`) | **95.0** | **-4.7** | Saves 0 KB & 0 ms, while leaving `169.254.169.254` cloud metadata & loopback exposed (`T12`) |
+
+👉 Full ablation report & raw JSON: [**`ablation-report.md`**](benchmarks/webr-bench/results/ablation-report.md) · [**`ablation-results.json`**](benchmarks/webr-bench/results/ablation-results.json)
 
 ---
 

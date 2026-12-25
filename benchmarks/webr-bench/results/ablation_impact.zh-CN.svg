@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 1140 600" role="img" aria-label="WebR 核心模块消融实验（webr-bench 同机 100 分制实测）">
+<defs>
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1140" height="600" rx="14" fill="#0b1220"/>
+<rect x="1" y="1" width="1138" height="598" rx="13" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text class="font" x="28" y="40" font-size="20" font-weight="700" fill="#f8fafc">WebR 核心模块消融实验（webr-bench 同机 100 分制实测）</text>
+<text class="font" x="28" y="64" font-size="13" fill="#94a3b8">每次仅关闭单个子系统、在完全相同的 14 项基准任务上实测得分与关键指标变化</text>
+<rect x="28" y="80" width="12" height="12" rx="3" fill="#2563eb"/>
+<text class="font" x="46" y="90" font-size="12" fill="#cbd5e1">动态网页执行 (30)</text>
+<rect x="192" y="80" width="12" height="12" rx="3" fill="#10b981"/>
+<text class="font" x="210" y="90" font-size="12" fill="#cbd5e1">正文与压缩 (15)</text>
+<rect x="356" y="80" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text class="font" x="374" y="90" font-size="12" fill="#cbd5e1">安全与治理 (20)</text>
+<rect x="520" y="80" width="12" height="12" rx="3" fill="#8b5cf6"/>
+<text class="font" x="538" y="90" font-size="12" fill="#cbd5e1">速度与吞吐 (15)</text>
+<rect x="684" y="80" width="12" height="12" rx="3" fill="#06b6d4"/>
+<text class="font" x="702" y="90" font-size="12" fill="#cbd5e1">内存与体积 (20)</text>
+<line x1="264.0" y1="108" x2="264.0" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="264.0" y="520" text-anchor="middle" font-size="11" fill="#64748b">0</text>
+<line x1="356.5" y1="108" x2="356.5" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="356.5" y="520" text-anchor="middle" font-size="11" fill="#64748b">25</text>
+<line x1="449.0" y1="108" x2="449.0" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="449.0" y="520" text-anchor="middle" font-size="11" fill="#64748b">50</text>
+<line x1="541.5" y1="108" x2="541.5" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="541.5" y="520" text-anchor="middle" font-size="11" fill="#64748b">75</text>
+<line x1="634.0" y1="108" x2="634.0" y2="502" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="634.0" y="520" text-anchor="middle" font-size="11" fill="#64748b">100</text>
+<text class="font" x="652" y="102" font-size="11.5" font-weight="600" fill="#94a3b8">总分 / 变化</text>
+<text class="font" x="732" y="102" font-size="11.5" font-weight="600" fill="#94a3b8">关键实测影响</text>
+<rect x="16" y="112" width="1108" height="48" rx="8" fill="#0f2922" stroke="#10b981" stroke-opacity="0.45"/>
+<text class="font" x="28" y="132" font-size="13" font-weight="700" fill="#34d399">完整版 WebR（基线）</text>
+<text class="mono" x="28" y="149" font-size="11" fill="#94a3b8">12/12 任务 · 2.04 MB</text>
+<rect x="264" y="126" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="126" width="111.0" height="20" fill="#2563eb"/>
+<rect x="375.0" y="126" width="55.5" height="20" fill="#10b981"/>
+<rect x="430.5" y="126" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="504.5" y="126" width="54.5" height="20" fill="#8b5cf6"/>
+<rect x="559.0" y="126" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="133" font-size="13" font-weight="700" fill="#f8fafc">99.7</text>
+<text class="mono" x="652" y="150" font-size="11.5" font-weight="700" fill="#34d399">BASE</text>
+<text class="font" x="732" y="140" font-size="12" fill="#cbd5e1">0% 隐藏注入 · 24.0× 压缩 · 53.6 页/秒</text>
+<rect x="16" y="168" width="1108" height="48" rx="8" fill="#111a2e" fill-opacity="0.7"/>
+<text class="font" x="28" y="188" font-size="13" font-weight="600" fill="#e2e8f0">− 外部 CSS 极简样式引擎</text>
+<text class="mono" x="28" y="205" font-size="11" fill="#94a3b8">11/12 任务 · 2.04 MB</text>
+<rect x="264" y="182" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="182" width="111.0" height="20" fill="#2563eb"/>
+<rect x="375.0" y="182" width="55.5" height="20" fill="#10b981"/>
+<rect x="430.5" y="182" width="64.1" height="20" fill="#f59e0b"/>
+<rect x="494.6" y="182" width="44.6" height="20" fill="#8b5cf6"/>
+<rect x="539.2" y="182" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="189" font-size="13" font-weight="700" fill="#f8fafc">94.3</text>
+<text class="mono" x="652" y="206" font-size="11.5" font-weight="700" fill="#f87171">-5.4</text>
+<text class="font" x="732" y="196" font-size="12" fill="#cbd5e1">T04 隐藏注入升至 33.3% · T14 仅 20/50</text>
+<text class="font" x="28" y="244" font-size="13" font-weight="600" fill="#e2e8f0">− 17 KB 量化 GBDT 阅读器</text>
+<text class="mono" x="28" y="261" font-size="11" fill="#94a3b8">10/12 任务 · 2.04 MB</text>
+<rect x="264" y="238" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="238" width="111.0" height="20" fill="#2563eb"/>
+<rect x="375.0" y="238" width="11.2" height="20" fill="#10b981"/>
+<rect x="386.2" y="238" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="460.2" y="238" width="53.5" height="20" fill="#8b5cf6"/>
+<rect x="513.8" y="238" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="245" font-size="13" font-weight="700" fill="#f8fafc">87.5</text>
+<text class="mono" x="652" y="262" font-size="11.5" font-weight="700" fill="#f87171">-12.2</text>
+<text class="font" x="732" y="252" font-size="12" fill="#cbd5e1">T01 压缩跌至 3.7× · 样板泄漏 80%</text>
+<rect x="16" y="280" width="1108" height="48" rx="8" fill="#111a2e" fill-opacity="0.7"/>
+<text class="font" x="28" y="300" font-size="13" font-weight="600" fill="#e2e8f0">− Tier-1 QuickJS-NG 引擎</text>
+<text class="mono" x="28" y="317" font-size="11" fill="#94a3b8">8/12 任务 · 2.04 MB</text>
+<rect x="264" y="294" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="294" width="66.6" height="20" fill="#2563eb"/>
+<rect x="330.6" y="294" width="55.5" height="20" fill="#10b981"/>
+<rect x="386.1" y="294" width="55.5" height="20" fill="#f59e0b"/>
+<rect x="441.6" y="294" width="54.0" height="20" fill="#8b5cf6"/>
+<rect x="495.6" y="294" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="301" font-size="13" font-weight="700" fill="#f8fafc">82.6</text>
+<text class="mono" x="652" y="318" font-size="11.5" font-weight="700" fill="#f87171">-17.1</text>
+<text class="font" x="732" y="308" font-size="12" fill="#cbd5e1">SPA/WebMCP (T08–T11) 全败 · RSS 仅 7.03 MB</text>
+<text class="font" x="28" y="356" font-size="13" font-weight="600" fill="#e2e8f0">− Tier-0 零 JS 快路径</text>
+<text class="mono" x="28" y="373" font-size="11" fill="#94a3b8">12/12 任务 · 2.04 MB</text>
+<rect x="264" y="350" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="350" width="111.0" height="20" fill="#2563eb"/>
+<rect x="375.0" y="350" width="55.5" height="20" fill="#10b981"/>
+<rect x="430.5" y="350" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="504.5" y="350" width="31.6" height="20" fill="#8b5cf6"/>
+<rect x="536.1" y="350" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="357" font-size="13" font-weight="700" fill="#f8fafc">93.5</text>
+<text class="mono" x="652" y="374" font-size="11.5" font-weight="700" fill="#f87171">-6.2</text>
+<text class="font" x="732" y="364" font-size="12" fill="#cbd5e1">吞吐 14.4←53.6 页/秒 · 中位延迟 69.4←8.8 ms</text>
+<rect x="16" y="392" width="1108" height="48" rx="8" fill="#111a2e" fill-opacity="0.7"/>
+<text class="font" x="28" y="412" font-size="13" font-weight="600" fill="#e2e8f0">− 中日韩传统编码表</text>
+<text class="mono" x="28" y="429" font-size="11" fill="#94a3b8">11/12 任务 · 1.81 MB</text>
+<rect x="264" y="406" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="406" width="111.0" height="20" fill="#2563eb"/>
+<rect x="375.0" y="406" width="37.0" height="20" fill="#10b981"/>
+<rect x="412.0" y="406" width="74.0" height="20" fill="#f59e0b"/>
+<rect x="486.0" y="406" width="53.3" height="20" fill="#8b5cf6"/>
+<rect x="539.3" y="406" width="74.0" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="413" font-size="13" font-weight="700" fill="#f8fafc">94.4</text>
+<text class="mono" x="652" y="430" font-size="11.5" font-weight="700" fill="#f87171">-5.3</text>
+<text class="font" x="732" y="420" font-size="12" fill="#cbd5e1">省 236 KB 体积，但 GB18030 中文召回跌至 0%</text>
+<text class="font" x="28" y="468" font-size="13" font-weight="600" fill="#e2e8f0">− 默认 SSRF 私网防护</text>
+<text class="mono" x="28" y="485" font-size="11" fill="#94a3b8">11/12 任务 · 2.04 MB</text>
+<rect x="264" y="462" width="370" height="20" rx="5" fill="#1e293b"/>
+<rect x="264.0" y="462" width="111.0" height="20" fill="#2563eb"/>
+<rect x="375.0" y="462" width="55.5" height="20" fill="#10b981"/>
+<rect x="430.5" y="462" width="59.2" height="20" fill="#f59e0b"/>
+<rect x="489.7" y="462" width="52.1" height="20" fill="#8b5cf6"/>
+<rect x="541.8" y="462" width="73.9" height="20" fill="#06b6d4"/>
+<text class="mono" x="652" y="469" font-size="13" font-weight="700" fill="#f8fafc">95.0</text>
+<text class="mono" x="652" y="486" font-size="11.5" font-weight="700" fill="#f87171">-4.7</text>
+<text class="font" x="732" y="476" font-size="12" fill="#cbd5e1">T12 元数据/内网 SSRF 防护失效（安全分 -4.0）</text>
+<text class="font" x="28" y="580" font-size="11" fill="#64748b">同机 Linux x86_64 纯 C11 webr_bench_native 真实测量，零模拟数据 | 基线 = WebR Portable（2.04 MiB）</text>
+</svg>
