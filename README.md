@@ -106,7 +106,26 @@ To verify that none of WebR's ~2.04 MiB is dead weight, we ran **7 isolated sing
 | **− CJK Legacy Decoders** (`WEBR_ENABLE_CJK_ENCODINGS=OFF`) | **94.4** | **-5.3** | Saves **236 KB** (`2.04 → 1.81 MiB`), but GB18030 Chinese recall (`T02`) collapses **100% → 0%** |
 | **− Default SSRF IP Pinning** (`block_private_ips=false`) | **95.0** | **-4.7** | Saves 0 KB & 0 ms, while leaving `169.254.169.254` cloud metadata & loopback exposed (`T12`) |
 
-👉 Full ablation report & raw JSON: [**`ablation-report.md`**](benchmarks/webr-bench/results/ablation-report.md) · [**`ablation-results.json`**](benchmarks/webr-bench/results/ablation-results.json)
+👉 Full engine ablation report & raw JSON: [**`ablation-report.md`**](benchmarks/webr-bench/results/ablation-report.md) · [**`ablation-results.json`**](benchmarks/webr-bench/results/ablation-results.json)
+
+### `SKILL.md` Empirical Ablation Study (7 Isolated Agent Runs)
+
+We also ablated [`skills/webr/SKILL.md`](skills/webr/SKILL.md) itself by running **7 fresh isolated AI agents** (0 repo file reads, live `webrd` through an instrumented 7-port HTTP proxy) across a 5-task suite (EN article, TodoMVC SPA, CSS injection audit, WebMCP governance, Turnstile escalation), then distilling `SKILL.md` from 103 → 47 lines based on the traces:
+
+![WebR SKILL.md Empirical Ablation Study](benchmarks/webr-bench/results/skill_ablation_impact.svg)
+
+| Condition | Skill Prompt | HTTP Calls | Bad 4xx Err | Shell Calls | Total LLM Tokens | E2E Wall Time | Session Close |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`C6` Distilled `SKILL.md` (v2, shipped ★)** | **798 t (47 L)** | **21** | **0 (0.0%)** | **8** | **308,249** | **48.0 s** | ✅ `DELETE` |
+| **`C1` Original Full `SKILL.md` (v1)** | 1,483 t (103 L) | 23 | 1 (4.3%) | 11 | 428,558 | 70.0 s | ✅ `DELETE` |
+| `C3` − Snapshot Modes (§4) | 1,291 t (94 L) | 26 | 1 (3.8%) | 10 | 400,909 *(+88% HTTP tok)* | 65.0 s | ✅ `DELETE` |
+| `C2` − HTTP API Table (§3) | 1,046 t (72 L) | **120** | **98 (81.7%)** | 15 | **594,164** | 104.0 s | ❌ Leaked |
+| **`C0` No `SKILL.md` (Blind Probing)** | 0 t (0 L) | **887** | **853 (96.2%)** | 20 | **815,674** | **149.0 s** | ❌ Leaked |
+
+- Compared to **no skill (`C0`)**, the distilled `SKILL.md` cuts HTTP calls **42.2×**, drops 4xx errors **853 → 0**, cuts total LLM tokens **2.65×** (−507K tokens), and runs **3.1× faster**.
+- Compared to the **original 103-line v1 (`C1`)**, distilling to 47 lines (`C6`) cuts skill prompt size **−46%**, total LLM tokens **−28%**, wall time **−31%**, and eliminates shell `curl -d` quoting errors (`1 → 0`).
+
+👉 Full `SKILL.md` ablation report & raw JSON: [**`skill-ablation-report.md`**](benchmarks/webr-bench/results/skill-ablation-report.md) · [**`skill-ablation-results.json`**](benchmarks/webr-bench/results/skill-ablation-results.json)
 
 ---
 

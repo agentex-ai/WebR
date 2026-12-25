@@ -24,7 +24,13 @@ extern "C" {
 
 
 typedef struct
-#if defined(__GNUC__) || defined(__clang__)
+/*
+ * Apple ld_prime on arm64/Mach-O rejects unaligned 64-bit pointer relocations
+ * in __DATA_CONST (void *value at odd byte offset when packed). Leaving natural
+ * 8-byte alignment on __APPLE__ still shrinks the struct from 48 B -> 24 B
+ * (vs 16 B packed on Linux ELF where unaligned relocations are supported).
+ */
+#if (defined(__GNUC__) || defined(__clang__)) && !defined(__APPLE__)
     __attribute__((packed))
 #endif
 {

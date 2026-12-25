@@ -106,7 +106,26 @@ npm install -g @agentex-ai/webr && webrd --self-test
 | **− 中日韩传统编码表** (`WEBR_ENABLE_CJK_ENCODINGS=OFF`) | **94.4** | **-5.3** | 仅省下 **236 KB**（`2.04 → 1.81 MiB`），但 GB18030 中文老站正文召回（`T02`）从 **100% 跌至 0%** |
 | **− 默认 SSRF 私网防护** (`block_private_ips=false`) | **95.0** | **-4.7** | 体积与延迟零收益，但云元数据（`169.254.169.254`）与本机端口彻底裸奔（`T12` 失败） |
 
-👉 完整消融实验报告与原始数据：[**`ablation-report.md`**](benchmarks/webr-bench/results/ablation-report.md) · [**`ablation-results.json`**](benchmarks/webr-bench/results/ablation-results.json)
+👉 完整内核消融报告与原始数据：[**`ablation-report.md`**](benchmarks/webr-bench/results/ablation-report.md) · [**`ablation-results.json`**](benchmarks/webr-bench/results/ablation-results.json)
+
+### `SKILL.md` 真机消融实验（7 组独立 Agent 实测）
+
+我们同样对 [`skills/webr/SKILL.md`](skills/webr/SKILL.md) 本身做了 **7 组独立隔离 Agent 消融实验**（每组全新进程、禁止读取本地仓库代码、经 7 端口日志代理调用真实 `webrd` 完成正文提取 / TodoMVC SPA / CSS 注入审计 / WebMCP 确认门 / Turnstile 升级 5 项端到端任务），并据此将 `SKILL.md` 从 103 行蒸馏至 47 行：
+
+![WebR SKILL.md 真机消融实验](benchmarks/webr-bench/results/skill_ablation_impact.zh-CN.svg)
+
+| 实验条件 | Skill 长度 | HTTP 请求 | 4xx 报错 | Shell 次数 | 总 LLM Token | 端到端耗时 | 会话回收 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`C6` 消融精简版 `SKILL.md`（v2 现行版 ★）** | **798 t（47 行）** | **21** | **0（0.0%）** | **8** | **308,249** | **48.0 s** | ✅ `DELETE` |
+| **`C1` 初版完整 `SKILL.md`（v1 基线）** | 1,483 t（103 行） | 23 | 1（4.3%） | 11 | 428,558 | 70.0 s | ✅ `DELETE` |
+| `C3` − 快照模式指南（§4） | 1,291 t（94 行） | 26 | 1（3.8%） | 10 | 400,909 *(HTTP 响应 +88%)* | 65.0 s | ✅ `DELETE` |
+| `C2` − HTTP 接口速查表（§3） | 1,046 t（72 行） | **120** | **98（81.7%）** | 15 | **594,164** | 104.0 s | ❌ 泄漏 |
+| **`C0` 无 `SKILL.md`（纯盲测）** | 0 t（0 行） | **887** | **853（96.2%）** | 20 | **815,674** | **149.0 s** | ❌ 泄漏 |
+
+- 相比**无 Skill 盲测（`C0`）**：精简版 `SKILL.md` 将 HTTP 请求减少 **42.2 倍**、报错从 **853 降至 0**、总 LLM Token 减少 **2.65 倍**（单轮 5 任务省下 50.7 万 Token）、端到端耗时提速 **3.1 倍**。
+- 相比**初版 103 行 `SKILL.md`（`C1`）**：蒸馏至 47 行（`C6`）后，Skill 自身体积再降 **46%**、总 LLM Token 再降 **28%**、耗时再降 **31%**，并彻底消除 Shell `curl -d` 引号转义导致的 400 报错（`1 → 0`）。
+
+👉 完整 `SKILL.md` 消融报告与原始数据：[**`skill-ablation-report.md`**](benchmarks/webr-bench/results/skill-ablation-report.md) · [**`skill-ablation-results.json`**](benchmarks/webr-bench/results/skill-ablation-results.json)
 
 ---
 

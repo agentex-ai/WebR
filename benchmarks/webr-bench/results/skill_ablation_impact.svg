@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="646" viewBox="0 0 1180 646" role="img" aria-label="WebR SKILL.md Empirical Ablation Study (7 Isolated Agent Runs)">
+<defs><style>
+  .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style></defs>
+<rect x="0" y="0" width="1180" height="646" rx="14" fill="#0b1220"/>
+<rect x="1" y="1" width="1178" height="644" rx="13" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text class="font" x="28" y="38" font-size="20" font-weight="700" fill="#f8fafc">WebR SKILL.md Empirical Ablation Study (7 Isolated Agent Runs)</text>
+<text class="font" x="28" y="61" font-size="12.5" fill="#94a3b8">Fresh isolated subagent per condition (0 repo reads) hitting live webrd via instrumented proxy across 5 E2E tasks</text>
+<rect x="28" y="76" width="12" height="12" rx="3" fill="#10b981"/>
+<text class="font" x="46" y="86" font-size="12" fill="#cbd5e1">Distilled v2 (Winner)</text>
+<rect x="243" y="76" width="12" height="12" rx="3" fill="#3b82f6"/>
+<text class="font" x="261" y="86" font-size="12" fill="#cbd5e1">Original Full v1 (Baseline)</text>
+<rect x="468" y="76" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text class="font" x="486" y="86" font-size="12" fill="#cbd5e1">Single-Section Knockout</text>
+<rect x="718" y="76" width="12" height="12" rx="3" fill="#ef4444"/>
+<text class="font" x="736" y="86" font-size="12" fill="#cbd5e1">No API Table / No Skill (Blind Probing)</text>
+<text class="font" x="28" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">Condition &amp; Skill Prompt Size</text>
+<text class="font" x="276" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">Total LLM Tokens (In + Cache + Out)</text>
+<text class="font" x="612" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">E2E Wall Time (s)</text>
+<text class="font" x="842" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">HTTP / 4xx Errors / Primary Effect</text>
+<line x1="276.0" y1="120" x2="276.0" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="276.0" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">0</text>
+<line x1="341.9" y1="120" x2="341.9" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="341.9" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">250K</text>
+<line x1="407.8" y1="120" x2="407.8" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="407.8" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">500K</text>
+<line x1="473.6" y1="120" x2="473.6" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="473.6" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">750K</text>
+<line x1="612.0" y1="120" x2="612.0" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="612.0" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">0s</text>
+<line x1="659.5" y1="120" x2="659.5" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="659.5" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">50s</text>
+<line x1="707.0" y1="120" x2="707.0" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="707.0" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">100s</text>
+<line x1="754.5" y1="120" x2="754.5" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="754.5" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">150s</text>
+<rect x="16" y="124" width="1148" height="56" rx="8" fill="#0f2922" stroke="#10b981" stroke-opacity="0.5"/>
+<text class="font" x="28" y="147" font-size="13" font-weight="700" fill="#34d399">C6: Distilled SKILL.md (v2 ★)</text>
+<text class="mono" x="28" y="166" font-size="11" fill="#94a3b8">798 tok · 47 lines · 5/5 ok</text>
+<rect x="276" y="143" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="143" width="81.2" height="18" rx="4" fill="#10b981"/>
+<text class="mono" x="510" y="149" font-size="12.5" font-weight="700" fill="#f8fafc">308K</text>
+<text class="mono" x="510" y="166" font-size="11" font-weight="700" fill="#34d399">-28%</text>
+<rect x="612" y="143" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="143" width="45.6" height="18" rx="4" fill="#10b981" fill-opacity="0.85"/>
+<text class="mono" x="772" y="157" font-size="12" font-weight="700" fill="#f8fafc">48s</text>
+<text class="mono" x="842" y="147" font-size="11.5" font-weight="600" fill="#34d399">21 HTTP · 0 err · 8 shell · 10 turns</text>
+<text class="font" x="842" y="166" font-size="11.5" fill="#cbd5e1">Winner · -46% skill prompt · 0 errors · clean close</text>
+<rect x="16" y="188" width="1148" height="56" rx="8" fill="#111a2e" fill-opacity="0.72"/>
+<text class="font" x="28" y="211" font-size="13" font-weight="700" fill="#e2e8f0">C1: Full SKILL.md (v1 Base)</text>
+<text class="mono" x="28" y="230" font-size="11" fill="#94a3b8">1483 tok · 103 lines · 5/5 ok</text>
+<rect x="276" y="207" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="207" width="112.9" height="18" rx="4" fill="#3b82f6"/>
+<text class="mono" x="510" y="213" font-size="12.5" font-weight="700" fill="#f8fafc">429K</text>
+<text class="mono" x="510" y="230" font-size="11" font-weight="700" fill="#93c5fd">BASE</text>
+<rect x="612" y="207" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="207" width="66.5" height="18" rx="4" fill="#3b82f6" fill-opacity="0.85"/>
+<text class="mono" x="772" y="221" font-size="12" font-weight="700" fill="#f8fafc">70s</text>
+<text class="mono" x="842" y="211" font-size="11.5" font-weight="600" fill="#fbbf24">23 HTTP · 1 err · 11 shell · 13 turns</text>
+<text class="font" x="842" y="230" font-size="11.5" fill="#cbd5e1">v1 baseline · 1 curl-quoting 400 · verbose prose</text>
+<text class="font" x="28" y="275" font-size="13" font-weight="600" fill="#e2e8f0">C5: − Safety Prose (§7)</text>
+<text class="mono" x="28" y="294" font-size="11" fill="#94a3b8">1206 tok · 92 lines · 5/5 ok</text>
+<rect x="276" y="271" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="271" width="92.1" height="18" rx="4" fill="#f59e0b"/>
+<text class="mono" x="510" y="277" font-size="12.5" font-weight="700" fill="#f8fafc">350K</text>
+<text class="mono" x="510" y="294" font-size="11" font-weight="700" fill="#34d399">-18%</text>
+<rect x="612" y="271" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="271" width="52.2" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+<text class="mono" x="772" y="285" font-size="12" font-weight="700" fill="#f8fafc">55s</text>
+<text class="mono" x="842" y="275" font-size="11.5" font-weight="600" fill="#34d399">20 HTTP · 0 err · 9 shell · 11 turns</text>
+<text class="font" x="842" y="294" font-size="11.5" fill="#cbd5e1">Server 409 gates held · leaner prompt cut latency</text>
+<rect x="16" y="316" width="1148" height="56" rx="8" fill="#111a2e" fill-opacity="0.72"/>
+<text class="font" x="28" y="339" font-size="13" font-weight="600" fill="#e2e8f0">C4: − Action Locators (§5)</text>
+<text class="mono" x="28" y="358" font-size="11" fill="#94a3b8">1371 tok · 92 lines · 5/5 ok</text>
+<rect x="276" y="335" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="335" width="94.5" height="18" rx="4" fill="#f59e0b"/>
+<text class="mono" x="510" y="341" font-size="12.5" font-weight="700" fill="#f8fafc">358K</text>
+<text class="mono" x="510" y="358" font-size="11" font-weight="700" fill="#34d399">-16%</text>
+<rect x="612" y="335" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="335" width="57.0" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+<text class="mono" x="772" y="349" font-size="12" font-weight="700" fill="#f8fafc">60s</text>
+<text class="mono" x="842" y="339" font-size="11.5" font-weight="600" fill="#fbbf24">33 HTTP · 2 err · 9 shell · 11 turns</text>
+<text class="font" x="842" y="358" font-size="11.5" fill="#cbd5e1">+43% HTTP calls &amp; 2x 4xx probing /act schema</text>
+<text class="font" x="28" y="403" font-size="13" font-weight="600" fill="#e2e8f0">C3: − Snapshot Modes (§4)</text>
+<text class="mono" x="28" y="422" font-size="11" fill="#94a3b8">1291 tok · 94 lines · 5/5 ok</text>
+<rect x="276" y="399" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="399" width="105.7" height="18" rx="4" fill="#f59e0b"/>
+<text class="mono" x="510" y="405" font-size="12.5" font-weight="700" fill="#f8fafc">401K</text>
+<text class="mono" x="510" y="422" font-size="11" font-weight="700" fill="#34d399">-6%</text>
+<rect x="612" y="399" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="399" width="61.8" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+<text class="mono" x="772" y="413" font-size="12" font-weight="700" fill="#f8fafc">65s</text>
+<text class="mono" x="842" y="403" font-size="11.5" font-weight="600" fill="#fbbf24">26 HTTP · 1 err · 10 shell · 12 turns</text>
+<text class="font" x="842" y="422" font-size="11.5" fill="#cbd5e1">HTTP payload bloated +88% (28.8K resp tok)</text>
+<rect x="16" y="444" width="1148" height="56" rx="8" fill="#111a2e" fill-opacity="0.72"/>
+<text class="font" x="28" y="467" font-size="13" font-weight="600" fill="#e2e8f0">C2: − HTTP API Table (§3)</text>
+<text class="mono" x="28" y="486" font-size="11" fill="#94a3b8">1046 tok · 72 lines · 5/5 ok</text>
+<rect x="276" y="463" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="463" width="156.6" height="18" rx="4" fill="#ef4444"/>
+<text class="mono" x="510" y="469" font-size="12.5" font-weight="700" fill="#f8fafc">594K</text>
+<text class="mono" x="510" y="486" font-size="11" font-weight="700" fill="#f87171">+39%</text>
+<rect x="612" y="463" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="463" width="98.8" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+<text class="mono" x="772" y="477" font-size="12" font-weight="700" fill="#f8fafc">104s</text>
+<text class="mono" x="842" y="467" font-size="11.5" font-weight="600" fill="#f87171">120 HTTP · 98 err · 15 shell · 17 turns</text>
+<text class="font" x="842" y="486" font-size="11.5" fill="#cbd5e1">5.2x HTTP calls · 98 4xx errors · session leaked</text>
+<rect x="16" y="508" width="1148" height="56" rx="8" fill="#27131a" stroke="#ef4444" stroke-opacity="0.4"/>
+<text class="font" x="28" y="531" font-size="13" font-weight="700" fill="#fca5a5">C0: No SKILL.md (Blind)</text>
+<text class="mono" x="28" y="550" font-size="11" fill="#94a3b8">0 tok · 0 lines · 5/5 ok</text>
+<rect x="276" y="527" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="527" width="215.0" height="18" rx="4" fill="#ef4444"/>
+<text class="mono" x="510" y="533" font-size="12.5" font-weight="700" fill="#f8fafc">816K</text>
+<text class="mono" x="510" y="550" font-size="11" font-weight="700" fill="#f87171">+90%</text>
+<rect x="612" y="527" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="527" width="141.6" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+<text class="mono" x="772" y="541" font-size="12" font-weight="700" fill="#f8fafc">149s</text>
+<text class="mono" x="842" y="531" font-size="11.5" font-weight="600" fill="#f87171">887 HTTP · 853 err · 20 shell · 22 turns</text>
+<text class="font" x="842" y="550" font-size="11.5" fill="#cbd5e1">42.2x HTTP · 853 4xx (96.2%) · 2.65x LLM tokens</text>
+<text class="font" x="28" y="630" font-size="11.5" font-weight="600" fill="#94a3b8">Takeaway: Distilled v2 (C6) cuts HTTP calls 42.2x, 4xx errors 853-&gt;0, LLM tokens 2.65x, and wall time 3.1x vs C0 — and trims v1 (C1) skill size -46%, LLM tokens -28%, wall time -31%.</text>
+</svg>

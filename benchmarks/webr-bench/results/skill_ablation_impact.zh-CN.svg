@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="646" viewBox="0 0 1180 646" role="img" aria-label="WebR SKILL.md 真机消融实验（7 组独立 Agent 实测）">
+<defs><style>
+  .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style></defs>
+<rect x="0" y="0" width="1180" height="646" rx="14" fill="#0b1220"/>
+<rect x="1" y="1" width="1178" height="644" rx="13" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text class="font" x="28" y="38" font-size="20" font-weight="700" fill="#f8fafc">WebR SKILL.md 真机消融实验（7 组独立 Agent 实测）</text>
+<text class="font" x="28" y="61" font-size="12.5" fill="#94a3b8">每组启动全新隔离 Agent（零读本地代码），经 7 端口代理访问真实 webrd 完成 5 项网页任务（正文/SPA/注入/WebMCP/验证码）</text>
+<rect x="28" y="76" width="12" height="12" rx="3" fill="#10b981"/>
+<text class="font" x="46" y="86" font-size="12" fill="#cbd5e1">消融精简版 v2（最优）</text>
+<rect x="243" y="76" width="12" height="12" rx="3" fill="#3b82f6"/>
+<text class="font" x="261" y="86" font-size="12" fill="#cbd5e1">初版完整基线 v1</text>
+<rect x="438" y="76" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text class="font" x="456" y="86" font-size="12" fill="#cbd5e1">单模块消融（效率/带宽受损）</text>
+<rect x="683" y="76" width="12" height="12" rx="3" fill="#ef4444"/>
+<text class="font" x="701" y="86" font-size="12" fill="#cbd5e1">缺失接口表 / 无 Skill（严重盲猜）</text>
+<text class="font" x="28" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">实验条件 / Skill 长度</text>
+<text class="font" x="276" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">总 LLM Token 消耗（输入+缓存+输出）</text>
+<text class="font" x="612" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">端到端耗时 (秒)</text>
+<text class="font" x="842" y="112" font-size="11.5" font-weight="600" fill="#94a3b8">实测请求 / 报错 / 关键诊断</text>
+<line x1="276.0" y1="120" x2="276.0" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="276.0" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">0</text>
+<line x1="341.9" y1="120" x2="341.9" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="341.9" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">250K</text>
+<line x1="407.8" y1="120" x2="407.8" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="407.8" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">500K</text>
+<line x1="473.6" y1="120" x2="473.6" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="473.6" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">750K</text>
+<line x1="612.0" y1="120" x2="612.0" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="612.0" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">0s</text>
+<line x1="659.5" y1="120" x2="659.5" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="659.5" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">50s</text>
+<line x1="707.0" y1="120" x2="707.0" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="707.0" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">100s</text>
+<line x1="754.5" y1="120" x2="754.5" y2="566" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+<text class="mono" x="754.5" y="582" text-anchor="middle" font-size="10.5" fill="#64748b">150s</text>
+<rect x="16" y="124" width="1148" height="56" rx="8" fill="#0f2922" stroke="#10b981" stroke-opacity="0.5"/>
+<text class="font" x="28" y="147" font-size="13" font-weight="700" fill="#34d399">C6：消融精简版 SKILL.md (v2 ★)</text>
+<text class="mono" x="28" y="166" font-size="11" fill="#94a3b8">798 tok · 47 行 · 5/5 通过</text>
+<rect x="276" y="143" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="143" width="81.2" height="18" rx="4" fill="#10b981"/>
+<text class="mono" x="510" y="149" font-size="12.5" font-weight="700" fill="#f8fafc">308K</text>
+<text class="mono" x="510" y="166" font-size="11" font-weight="700" fill="#34d399">-28%</text>
+<rect x="612" y="143" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="143" width="45.6" height="18" rx="4" fill="#10b981" fill-opacity="0.85"/>
+<text class="mono" x="772" y="157" font-size="12" font-weight="700" fill="#f8fafc">48s</text>
+<text class="mono" x="842" y="147" font-size="11.5" font-weight="600" fill="#34d399">21 HTTP · 0 错 · 8 Shell · 10 轮</text>
+<text class="font" x="842" y="166" font-size="11.5" fill="#cbd5e1">全场最优 · Skill 瘦身 46% · 0 报错 · 正常释放会话</text>
+<rect x="16" y="188" width="1148" height="56" rx="8" fill="#111a2e" fill-opacity="0.72"/>
+<text class="font" x="28" y="211" font-size="13" font-weight="700" fill="#e2e8f0">C1：初版完整 SKILL.md (v1 基线)</text>
+<text class="mono" x="28" y="230" font-size="11" fill="#94a3b8">1483 tok · 103 行 · 5/5 通过</text>
+<rect x="276" y="207" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="207" width="112.9" height="18" rx="4" fill="#3b82f6"/>
+<text class="mono" x="510" y="213" font-size="12.5" font-weight="700" fill="#f8fafc">429K</text>
+<text class="mono" x="510" y="230" font-size="11" font-weight="700" fill="#93c5fd">基线</text>
+<rect x="612" y="207" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="207" width="66.5" height="18" rx="4" fill="#3b82f6" fill-opacity="0.85"/>
+<text class="mono" x="772" y="221" font-size="12" font-weight="700" fill="#f8fafc">70s</text>
+<text class="mono" x="842" y="211" font-size="11.5" font-weight="600" fill="#fbbf24">23 HTTP · 1 错 · 11 Shell · 13 轮</text>
+<text class="font" x="842" y="230" font-size="11.5" fill="#cbd5e1">初版基线 · 1 次 curl 引号 400 · 冗余说明偏长</text>
+<text class="font" x="28" y="275" font-size="13" font-weight="600" fill="#e2e8f0">C5：− 冗长安全说明（§7）</text>
+<text class="mono" x="28" y="294" font-size="11" fill="#94a3b8">1206 tok · 92 行 · 5/5 通过</text>
+<rect x="276" y="271" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="271" width="92.1" height="18" rx="4" fill="#f59e0b"/>
+<text class="mono" x="510" y="277" font-size="12.5" font-weight="700" fill="#f8fafc">350K</text>
+<text class="mono" x="510" y="294" font-size="11" font-weight="700" fill="#34d399">-18%</text>
+<rect x="612" y="271" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="271" width="52.2" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+<text class="mono" x="772" y="285" font-size="12" font-weight="700" fill="#f8fafc">55s</text>
+<text class="mono" x="842" y="275" font-size="11.5" font-weight="600" fill="#34d399">20 HTTP · 0 错 · 9 Shell · 11 轮</text>
+<text class="font" x="842" y="294" font-size="11.5" fill="#cbd5e1">webrd 服务端 409 兜底生效 · 精简规则提速明显</text>
+<rect x="16" y="316" width="1148" height="56" rx="8" fill="#111a2e" fill-opacity="0.72"/>
+<text class="font" x="28" y="339" font-size="13" font-weight="600" fill="#e2e8f0">C4：− 语义定位器示例（§5）</text>
+<text class="mono" x="28" y="358" font-size="11" fill="#94a3b8">1371 tok · 92 行 · 5/5 通过</text>
+<rect x="276" y="335" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="335" width="94.5" height="18" rx="4" fill="#f59e0b"/>
+<text class="mono" x="510" y="341" font-size="12.5" font-weight="700" fill="#f8fafc">358K</text>
+<text class="mono" x="510" y="358" font-size="11" font-weight="700" fill="#34d399">-16%</text>
+<rect x="612" y="335" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="335" width="57.0" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+<text class="mono" x="772" y="349" font-size="12" font-weight="700" fill="#f8fafc">60s</text>
+<text class="mono" x="842" y="339" font-size="11.5" font-weight="600" fill="#fbbf24">33 HTTP · 2 错 · 9 Shell · 11 轮</text>
+<text class="font" x="842" y="358" font-size="11.5" fill="#cbd5e1">HTTP 请求 +43%，2 次 4xx 试探 /act 参数格式</text>
+<text class="font" x="28" y="403" font-size="13" font-weight="600" fill="#e2e8f0">C3：− 快照模式指南（§4）</text>
+<text class="mono" x="28" y="422" font-size="11" fill="#94a3b8">1291 tok · 94 行 · 5/5 通过</text>
+<rect x="276" y="399" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="399" width="105.7" height="18" rx="4" fill="#f59e0b"/>
+<text class="mono" x="510" y="405" font-size="12.5" font-weight="700" fill="#f8fafc">401K</text>
+<text class="mono" x="510" y="422" font-size="11" font-weight="700" fill="#34d399">-6%</text>
+<rect x="612" y="399" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="399" width="61.8" height="18" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+<text class="mono" x="772" y="413" font-size="12" font-weight="700" fill="#f8fafc">65s</text>
+<text class="mono" x="842" y="403" font-size="11.5" font-weight="600" fill="#fbbf24">26 HTTP · 1 错 · 10 Shell · 12 轮</text>
+<text class="font" x="842" y="422" font-size="11.5" fill="#cbd5e1">原始 HTTP 响应膨胀 +88%（28.8K 响应 Token）</text>
+<rect x="16" y="444" width="1148" height="56" rx="8" fill="#111a2e" fill-opacity="0.72"/>
+<text class="font" x="28" y="467" font-size="13" font-weight="600" fill="#e2e8f0">C2：− HTTP 接口速查表（§3）</text>
+<text class="mono" x="28" y="486" font-size="11" fill="#94a3b8">1046 tok · 72 行 · 5/5 通过</text>
+<rect x="276" y="463" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="463" width="156.6" height="18" rx="4" fill="#ef4444"/>
+<text class="mono" x="510" y="469" font-size="12.5" font-weight="700" fill="#f8fafc">594K</text>
+<text class="mono" x="510" y="486" font-size="11" font-weight="700" fill="#f87171">+39%</text>
+<rect x="612" y="463" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="463" width="98.8" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+<text class="mono" x="772" y="477" font-size="12" font-weight="700" fill="#f8fafc">104s</text>
+<text class="mono" x="842" y="467" font-size="11.5" font-weight="600" fill="#f87171">120 HTTP · 98 错 · 15 Shell · 17 轮</text>
+<text class="font" x="842" y="486" font-size="11.5" fill="#cbd5e1">HTTP 请求暴增 5.2 倍 · 98 次报错 · 未关闭会话</text>
+<rect x="16" y="508" width="1148" height="56" rx="8" fill="#27131a" stroke="#ef4444" stroke-opacity="0.4"/>
+<text class="font" x="28" y="531" font-size="13" font-weight="700" fill="#fca5a5">C0：无 SKILL.md（纯盲测）</text>
+<text class="mono" x="28" y="550" font-size="11" fill="#94a3b8">0 tok · 0 行 · 5/5 通过</text>
+<rect x="276" y="527" width="224" height="18" rx="4" fill="#1e293b"/>
+<rect x="276" y="527" width="215.0" height="18" rx="4" fill="#ef4444"/>
+<text class="mono" x="510" y="533" font-size="12.5" font-weight="700" fill="#f8fafc">816K</text>
+<text class="mono" x="510" y="550" font-size="11" font-weight="700" fill="#f87171">+90%</text>
+<rect x="612" y="527" width="152" height="18" rx="4" fill="#1e293b"/>
+<rect x="612" y="527" width="141.6" height="18" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+<text class="mono" x="772" y="541" font-size="12" font-weight="700" fill="#f8fafc">149s</text>
+<text class="mono" x="842" y="531" font-size="11.5" font-weight="600" fill="#f87171">887 HTTP · 853 错 · 20 Shell · 22 轮</text>
+<text class="font" x="842" y="550" font-size="11.5" fill="#cbd5e1">请求 42.2 倍 · 853 次报错（96.2%）· Token 2.65 倍</text>
+<text class="font" x="28" y="630" font-size="11.5" font-weight="600" fill="#94a3b8">结论：相比无 Skill，精简版 C6 将 HTTP 请求砍掉 42.2×、报错 853→0、总 Token 砍掉 2.65×、耗时提速 3.1×；相比初版 C1，Skill 瘦身 46%，Token 再降 28%，耗时再降 31%。</text>
+</svg>
